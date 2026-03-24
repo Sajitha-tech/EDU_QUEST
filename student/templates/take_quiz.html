@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Quiz: {{ quiz.title }} | EduQuest{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="quiz-wizard-body fade-in">
+    <div class="quiz-page-container">
+        
+        <!-- Mobile Header Navigation -->
+        <div class="quiz-header-mobile">
+            <button type="button" class="back-btn-mobile" id="prevBtn" onclick="changeQuestion(-1)">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="quiz-title-mobile">{{ quiz.title }}</div>
+            <button type="button" class="skip-btn-mobile" id="nextBtn" onclick="changeQuestion(1)">
+                Skip
+            </button>
+        </div>
+
+        <!-- Progress Tracking -->
+        <div class="progress-container-mobile">
+            <div class="progress-bar-mobile">
+                <div class="progress-fill-mobile" id="wizardProgress"></div>
+            </div>
+            <div class="progress-counter-mobile" id="wizardCounter">
+                1 <span>/ {{ questions|length }}</span>
+            </div>
+        </div>
+
+        <form id="quizForm" method="POST">
+            {% csrf_token %}
+            
+            <!-- Question Steps -->
+            <div id="steps-container">
+                {% for q in questions %}
+                <div class="question-step" id="step-{{ forloop.counter }}" style="display: {% if forloop.first %}block{% else %}none{% endif %};">
+                    <h2 class="question-text-mobile">{{ q.question_text }}</h2>
+                    
+                    <div class="options-wrapper-mobile">
+                        {% for key, val in q.options_dict.items %}
+                        <label style="display: block;">
+                            <input type="radio" name="question_{{ q.id }}" value="{{ key|upper }}" class="option-radio-hidden" required onchange="handleSelect(this, {{ forloop.parentloop.counter }})">
+                            <div class="option-button-mobile">
+                                <span>{{ val }}</span>
+                                <i class="fa-solid fa-chevron-right icon-state"></i>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Final Action (Hidden until last step) -->
+            <div id="submit-section" style="display: none;">
+                <button type="submit" class="btn-finalize-mobile">
+                    Finalize Assessment <i class="fa-solid fa-cloud-arrow-up" style="margin-left: 10px;"></i>
+                </button>
+            </div>
+        </form>
+
+        <!-- Reporting Footer -->
+        <div style="margin-top: auto; padding-top: 3rem; color: #4a3728; opacity: 0.6; font-size: 0.9rem; font-weight: 700;">
+             <i class="fa-solid fa-circle-exclamation"></i> Report question
+        </div>
+    </div>
+</div>
+
+<!-- Sticky Timer (Floating) -->
+<div id="floatingTimer" style="position: fixed; bottom: 30px; right: 30px; background: rgba(74, 55, 40, 0.9); color: white; padding: 0.75rem 1.5rem; border-radius: 50px; font-weight: 800; font-size: 1.1rem; box-shadow: var(--shadow-lg); backdrop-filter: blur(10px); z-index: 1000;">
+    <i class="fa-regular fa-clock" style="margin-right: 8px;"></i> <span id="timerText">00:00</span>
+</div>
+
+
+
+<script>
+    document.body.id = 'take-quiz-page';
+    let currentStep = 1;
+    const totalSteps = {{ questions|length }};
+    const steps = document.querySelectorAll('.question-step');
+    const progressBar = document.getElementById('wizardProgress');
+    const counter = document.getElementById('wizardCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitSection = document.getElementById('submit-section');
+
+    function updateWizardUI() {
+        // Toggle steps
+        steps.forEach((step, i) => {
+            step.style.display = (i + 1 === currentStep) ? 'block' : 'none';
+        });
+
+        // Update Nav Buttons
+        prevBtn.style.visibility = (currentStep === 1) ? 'hidden' : 'visible';
+        
+        if (currentStep === totalSteps) {
+            nextBtn.innerText = "Finish";
+            nextBtn.style.opacity = "0.3";
+            nextBtn.disabled = true;
+            submitSection.style.display = 'block';
+        } else {
+            nextBtn.innerText = "Skip";
+            nextBtn.style.opacity = "0.5";
+            nextBtn.disabled = false;
+            submitSection.style.display = 'none';
+        }
+
+        // Update Progress
+        const percent = ((currentStep - 1) / totalSteps) * 100;
+        progressBar.style.width = percent + '%';
+        counter.innerHTML = `${currentStep} <span>/ ${totalSteps}</span>`;
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeQuestion(delta) {
+        let newStep = currentStep + delta;
+        if (newStep >= 1 && newStep <= totalSteps) {
+            currentStep = newStep;
+            updateWizardUI();
+        }
+    }
+
+    function handleSelect(input, stepIndex) {
+        // Auto advance after slight delay for better UX
+        setTimeout(() => {
+            if (currentStep < totalSteps) {
+                changeQuestion(1);
+            } else {
+                updateWizardUI(); // Show submit button
+            }
+        }, 400);
+    }
+
+    // Timer Logic
+    const duration = {{ quiz.duration }};
+    let timeRemaining = duration * 60;
+    const timerText = document.getElementById('timerText');
+
+    function updateTimer() {
+        const m = Math.floor(timeRemaining / 60);
+        const s = timeRemaining % 60;
+        timerText.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        
+        if (timeRemaining <= 60) {
+            document.getElementById('floatingTimer').style.background = '#ef4444';
+        }
+
+        if (timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            alert("Security Timeout: Submitting assessment now.");
+            document.getElementById('quizForm').submit();
+        }
+        timeRemaining--;
+    }
+
+    const timerInterval = setInterval(updateTimer, 1000);
+    updateTimer();
+    updateWizardUI();
+</script>
+{% endblock %}

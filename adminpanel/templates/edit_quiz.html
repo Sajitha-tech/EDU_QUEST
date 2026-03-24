@@ -1,0 +1,329 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block admin_content %}
+<div class="fade-in slide-up" style="max-width: 1400px; margin: 0 auto; padding-top: 2rem;">
+    <!-- Architect Hero Header -->
+    <div class="architect-hero" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+        <div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;">
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.7); font-weight: 850; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.25em; margin-bottom: 1.5rem;">
+                    <i class="fa-solid fa-pen-nib" style="font-size: 1.1rem;"></i> Intelligence Refinement
+                </div>
+                <h1 style="font-size: 4rem; font-weight: 1000; color: white; margin-bottom: 1.2rem; letter-spacing: -0.05em; line-height: 1;">
+                    Refine Architect</h1>
+                <p style="font-size: 1.15rem; color: rgba(255,255,255,0.6); font-weight: 600; max-width: 600px; line-height: 1.6;">
+                    Optimize your assessment framework. Modify the strategic module configuration and intelligence modules below.</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); padding: 1.5rem 2.5rem; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                <div style="font-size: 0.75rem; color: rgba(255,255,255,0.5); font-weight: 800; text-transform: uppercase; margin-bottom: 5px;">Module ID</div>
+                <div style="color: white; font-size: 1.2rem; font-weight: 900; letter-spacing: 2px;">#{{ quiz.id }}</div>
+            </div>
+        </div>
+
+        <!-- Animated Background Elements -->
+        <div class="hero-glow" style="right: -10%; top: -20%; background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0) 70%);"></div>
+    </div>
+
+    <div class="form-container-premium">
+        <form method="POST" id="editQuizForm">
+            {% csrf_token %}
+
+            <!-- Core Configuration -->
+            <div style="margin-bottom: 4.5rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;">
+                    <div style="width: 45px; height: 45px; background: var(--primary-light); color: var(--primary); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 style="font-size: 1.8rem; font-weight: 900; letter-spacing: -0.03em; color: var(--text-dark);">Module Optimization</h3>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 2.5rem;">
+                    <label class="premium-label">Strategic Module Title</label>
+                    <input type="text" name="title" class="premium-input" value="{{ quiz.title }}" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap: 2.5rem;">
+                    <div class="form-group">
+                        <label class="premium-label">Subject Taxonomy</label>
+                        <select name="category" class="premium-input" style="appearance: none; cursor: pointer;" required>
+                            <option value="programming" {% if quiz.category == 'programming' %}selected{% endif %}>Programming & Development</option>
+                            <option value="math" {% if quiz.category == 'math' %}selected{% endif %}>Mathematical Reasoning</option>
+                            <option value="science" {% if quiz.category == 'science' %}selected{% endif %}>Scientific Discovery</option>
+                            <option value="general" {% if quiz.category == 'general' %}selected{% endif %}>Global Intelligence</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="premium-label">Time (Mins)</label>
+                        <input type="number" name="duration" class="premium-input" value="{{ quiz.duration }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="premium-label">Total Marks Cap</label>
+                        <input type="number" id="totalMarksInput" name="total_marks" class="premium-input" value="{{ quiz.total_marks }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid var(--border); margin: 4rem 0;">
+
+            <!-- QUESTIONS SECTION -->
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3.5rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 45px; height: 45px; background: rgba(16, 185, 129, 0.1); color: #10b981; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 style="font-size: 1.8rem; font-weight: 900; letter-spacing: -0.03em; color: var(--text-dark);">Intelligence Modules</h3>
+                    </div>
+                    <div class="badge-premium">
+                        ACTIVE: <span id="qCountDisplay">0</span> ITEMS
+                    </div>
+                </div>
+
+                <div id="questions-container" style="display: grid; gap: 2.2rem;">
+                    <!-- Dynamic Questions Here -->
+                </div>
+
+                <div style="text-align: center; margin-top: 3.5rem;">
+                    <button type="button" onclick="addNewQuestionAtEnd()"
+                        style="width: 100%; padding: 2rem; border-radius: 20px; border: 2px dashed #e2e8f0; background: #f8fafc; color: #64748b; font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                        <i class="fa-solid fa-plus-circle" style="font-size: 1.4rem; color: var(--primary);"></i> 
+                        Sync New Intelligence Module
+                    </button>
+                </div>
+            </div>
+
+            <div style="margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                <a href="{% url 'dashboard' %}" style="color: var(--text-muted); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-arrow-left"></i> Discard Changes
+                </a>
+                <button type="submit" class="btn-premium">
+                    Synchronize Architecture <i class="fa-solid fa-rotate"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+<script>
+let existingQuestions = [
+    {% for q in questions %}
+    {
+        question: "{{ q.question_text|escapejs }}",
+        a: "{{ q.option_a|escapejs }}",
+        b: "{{ q.option_b|escapejs }}",
+        c: "{{ q.option_c|escapejs }}",
+        d: "{{ q.option_d|escapejs }}",
+        correct: "{{ q.correct_answer }}",
+        marks: "{{ q.marks }}"
+    },
+    {% endfor %}
+];
+
+let questionCount = 0;
+let totalMarksLimit = parseInt(document.getElementById("totalMarksInput").value) || 0;
+
+window.addEventListener("load", function () {
+    updateMarkCounter();
+});
+
+document.getElementById("totalMarksInput").addEventListener("input", function () {
+    totalMarksLimit = parseInt(this.value) || 0;
+    updateMarkCounter();
+});
+
+function updateMarkCounter() {
+    const used = getCurrentMarks();
+    document.getElementById("usedMarks").innerText = used;
+    document.getElementById("markCounter").style.color = used > totalMarksLimit ? 'var(--danger)' : 'var(--text-muted)';
+}
+
+function getCurrentMarks() {
+    let total = 0;
+    document.querySelectorAll(".marks-input").forEach(input => {
+        total += parseInt(input.value) || 0;
+    });
+    return total;
+}
+
+    function createQuestionHTML(index, data = {}) {
+        const q = data.question || "";
+        const a = data.a || "";
+        const b = data.b || "";
+        const c = data.c || "";
+        const d = data.d || "";
+        const correct = data.correct || "A";
+        const marks = data.marks || "1";
+
+        return `
+    <div class="question-block question-card-v2 slide-up" id="q${index}">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border);">
+            <div style="display: flex; align-items: center; gap: 1.2rem;">
+                <div class="q-index-circle" style="width: 38px; height: 38px; background: var(--gradient-premium); color: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; box-shadow: 0 6px 15px var(--primary-glow);">
+                    ${index}
+                </div>
+                <h4 style="font-size: 1.25rem; font-weight: 900; color: var(--text-dark); margin: 0; letter-spacing: -0.02em;">Question Module #${index}</h4>
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="control-btn-remove" onclick="removeQuestion(${index})" style="width: 38px; height: 38px; border-radius: 12px; background: #fee2e2; color: #ef4444; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" title="Decommission Item">
+                    <i class="fa-solid fa-trash-can" style="font-size: 1rem;"></i>
+                </button>
+                <button type="button" class="control-btn-add" onclick="addQuestionAfter(${index})" style="width: 38px; height: 38px; border-radius: 12px; background: #ecfdf5; color: #10b981; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" title="Inject Module Below">
+                    <i class="fa-solid fa-plus" style="font-size: 1rem;"></i>
+                </button>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.8rem;">
+            <!-- Question Stem -->
+            <div style="background: #f8fafc; border-radius: 20px; padding: 1.5rem; border: 1px solid var(--border); transition: all 0.3s ease;">
+                <label class="premium-label" style="font-size: 0.75rem; color: var(--primary);">Intelligence Stem</label>
+                <textarea name="question_${index}" class="premium-input" placeholder="Type your professional question here..." style="height: 100px; background: white; border: 1px solid #e2e8f0;" required>${q}</textarea>
+            </div>
+
+            <!-- Options Configuration -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
+                <div style="background: white; border-radius: 18px; padding: 1.2rem; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
+                    <label class="premium-label" style="font-size: 0.7rem;">Option Alpha</label>
+                    <input type="text" name="a_${index}" class="premium-input" placeholder="Choice A" style="padding: 0.9rem 1.2rem; font-size: 0.95rem; background: #fcfdfe;" value="${a}" required>
+                </div>
+                <div style="background: white; border-radius: 18px; padding: 1.2rem; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
+                    <label class="premium-label" style="font-size: 0.7rem;">Option Bravo</label>
+                    <input type="text" name="b_${index}" class="premium-input" placeholder="Choice B" style="padding: 0.9rem 1.2rem; font-size: 0.95rem; background: #fcfdfe;" value="${b}" required>
+                </div>
+                <div style="background: white; border-radius: 18px; padding: 1.2rem; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
+                    <label class="premium-label" style="font-size: 0.7rem;">Option Charlie</label>
+                    <input type="text" name="c_${index}" class="premium-input" placeholder="Choice C" style="padding: 0.9rem 1.2rem; font-size: 0.95rem; background: #fcfdfe;" value="${c}" required>
+                </div>
+                <div style="background: white; border-radius: 18px; padding: 1.2rem; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
+                    <label class="premium-label" style="font-size: 0.7rem;">Option Delta</label>
+                    <input type="text" name="d_${index}" class="premium-input" placeholder="Choice D" style="padding: 0.9rem 1.2rem; font-size: 0.95rem; background: #fcfdfe;" value="${d}" required>
+                </div>
+            </div>
+
+            <!-- Metadata Logic -->
+            <div style="display: flex; gap: 1.5rem; align-items: center; background: #f1f5f9; padding: 1.2rem 1.8rem; border-radius: 20px; border: 1px solid #e2e8f0;">
+                <div style="flex: 2;">
+                    <label class="premium-label" style="font-size: 0.7rem; color: var(--text-dark);">Verdict Pattern</label>
+                    <select name="correct_${index}" class="premium-input" style="padding: 0.8rem 1.2rem; font-size: 0.95rem; background: white; border-color: #cbd5e1; outline: none; appearance: none; cursor: pointer;">
+                        <option value="A" ${correct === 'A' ? 'selected' : ''}>Choice A</option>
+                        <option value="B" ${correct === 'B' ? 'selected' : ''}>Choice B</option>
+                        <option value="C" ${correct === 'C' ? 'selected' : ''}>Choice C</option>
+                        <option value="D" ${correct === 'D' ? 'selected' : ''}>Choice D</option>
+                    </select>
+                </div>
+                <div style="flex: 1;">
+                    <label class="premium-label" style="font-size: 0.7rem; color: var(--text-dark);">Module Weight</label>
+                    <input type="number" class="marks-input premium-input" name="marks_${index}" placeholder="1" style="padding: 0.8rem 1.2rem; font-size: 0.95rem; background: white; font-weight: 900; color: var(--primary); border-color: #cbd5e1;" required value="${marks}">
+                </div>
+            </div>
+        </div>
+    </div>
+    `;
+    }
+
+    function updateQuestionCount() {
+        questionCount = document.querySelectorAll(".question-block").length;
+        document.getElementById("qCountDisplay").innerText = questionCount;
+    }
+
+    function renumber() {
+        let blocks = document.querySelectorAll(".question-block");
+        updateQuestionCount();
+
+        blocks.forEach((block, i) => {
+            let n = i + 1;
+            block.id = `q${n}`;
+            block.querySelector("h4").innerText = `Question Module #${n}`;
+            block.querySelector(".q-index-circle").innerText = n;
+            
+            block.querySelector(".control-btn-remove").setAttribute("onclick", `removeQuestion(${n})`);
+            block.querySelector(".control-btn-add").setAttribute("onclick", `addQuestionAfter(${n})`);
+            
+            // update names
+            block.querySelector("textarea").name = `question_${n}`;
+            block.querySelector("[name^='a_']").name = `a_${n}`;
+            block.querySelector("[name^='b_']").name = `b_${n}`;
+            block.querySelector("[name^='c_']").name = `c_${n}`;
+            block.querySelector("[name^='d_']").name = `d_${n}`;
+            block.querySelector("[name^='marks_']").name = `marks_${n}`;
+            block.querySelector("[name^='correct_']").name = `correct_${n}`;
+        });
+    }
+
+    function addQuestionAfter(index) {
+        let html = createQuestionHTML(index + 1);
+        document.getElementById(`q${index}`).insertAdjacentHTML("afterend", html);
+        renumber();
+        attachMarksListener();
+    }
+
+    function addNewQuestionAtEnd() {
+        questionCount++;
+        let html = createQuestionHTML(questionCount);
+        document.getElementById("questions-container").insertAdjacentHTML("beforeend", html);
+        renumber();
+        attachMarksListener();
+    }
+
+    function removeQuestion(index) {
+        if (document.querySelectorAll(".question-block").length <= 1) {
+            alert("You must have at least one question!");
+            return;
+        }
+        let qBlock = document.getElementById(`q${index}`);
+        if (qBlock) {
+            qBlock.style.transform = "translateX(50px) scale(0.9)";
+            qBlock.style.opacity = "0";
+            setTimeout(() => {
+                qBlock.remove();
+                renumber();
+                updateMarkCounter();
+            }, 300);
+        }
+    }
+
+function attachMarksListener() {
+    document.querySelectorAll(".marks-input").forEach(input => {
+        if (!input.dataset.listener) {
+            input.addEventListener("input", function() {
+                updateMarkCounter();
+                if (getCurrentMarks() > totalMarksLimit) {
+                    this.parentElement.style.color = 'var(--danger)';
+                } else {
+                    this.parentElement.style.color = 'var(--text-main)';
+                }
+            });
+            input.dataset.listener = "true";
+        }
+    });
+}
+
+window.onload = function () {
+    let container = document.getElementById("questions-container");
+    if (existingQuestions.length > 0) {
+        existingQuestions.forEach((q, i) => {
+            container.insertAdjacentHTML("beforeend", createQuestionHTML(i + 1, q));
+        });
+        renumber();
+        attachMarksListener();
+        updateMarkCounter();
+    } else {
+        addNewQuestionAtEnd();
+    }
+};
+
+document.getElementById("editQuizForm").addEventListener("submit", function (e) {
+    let total = getCurrentMarks();
+    if (total !== totalMarksLimit) {
+        e.preventDefault();
+        alert(`The sum of all question marks (${total}) must exactly equal the Quiz Total Marks Cap (${totalMarksLimit}).`);
+    }
+});
+</script>
+{% endblock %}

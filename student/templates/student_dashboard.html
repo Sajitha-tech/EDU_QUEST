@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Student Dashboard | EduQuest{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="content-container fade-in" style="padding: 6rem 3rem 10rem; max-width: 1515px; position: relative; z-index: 1;">
+    
+    <!-- Ultra-Premium Welcome Header -->
+    <div class="welcome-card-premium">
+        <div class="welcome-text" style="position: relative; z-index: 2;">
+            <span class="portal-label-premium">Eduquest Intelligence Portal</span>
+            <h1 style="font-size: 4.5rem; font-weight: 1000; margin-bottom: 2rem; letter-spacing: -0.06em; line-height: 1.1; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2)); white-space: nowrap;">
+                Ready to level up, {{ request.user.first_name|default:request.user.username|upper }}?
+            </h1>
+            <p style="font-size: 1.5rem; opacity: 0.95; max-width: 700px; line-height: 1.6; font-weight: 600; margin-bottom: 4.5rem; letter-spacing: -0.01em;">
+                You've mastered <span style="color: #fcd34d;">{{ attempts.count }} modules</span> so far. The road to excellence is paved with persistence. 
+            </p>
+            <div class="welcome-actions">
+                <a href="{% url 'available_quizzes' %}" class="btn btn-lg" style="background: rgba(255,255,255,1); color: #4f46e5; padding: 1.55rem 4rem; border-radius: 26px; font-weight: 950; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4); border: none; font-size: 1.3rem; display: inline-flex; align-items: center; gap: 15px; transition: all 0.4s ease;">
+                    <i class="fa-solid fa-compass"></i> Explore Intelligence Modules
+                </a>
+            </div>
+        </div>
+        
+        <!-- Animated Background Elements -->
+        <div style="position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-size: 20rem; opacity: 0.1; color: white; filter: blur(2px);">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div style="position: absolute; left: -5%; bottom: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%); border-radius: 50%;"></div>
+    </div>
+
+    <!-- Ultra-Premium Stats Grid -->
+    <div class="stats-grid-container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem; margin: 6rem 0 10rem;">
+        
+        <!-- Total Attempts (Indigo Theme) -->
+        <div class="stat-card-premium stat-card-indigo">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%); color: white;">
+                <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ attempts.count }}</div>
+                <div class="stat-label">Total Attempts</div>
+            </div>
+        </div>
+
+        <!-- Performance Index (Emerald Theme) -->
+        <div class="stat-card-premium stat-card-emerald">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #6ee7b7 0%, #10b981 100%); color: white;">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">
+                    {% if attempts.count > 0 %}
+                        {% with first=attempts.first %}{{ first.score }}{% endwith %}
+                    {% else %}
+                        0
+                    {% endif %}
+                </div>
+                <div class="stat-label">Performance Index</div>
+            </div>
+        </div>
+
+        <!-- Learning Streak (Orange Theme) -->
+        <div class="stat-card-premium stat-card-orange">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #fdba74 0%, #f97316 100%); color: white;">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{% if attempts.count > 0 %}{{ attempts.count }}{% else %}0{% endif %}</div>
+                <div class="stat-label">Learning Streak</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Section (Centered & Resized) -->
+    <div style="max-width: 1100px; margin: 4rem auto 10rem; background: rgba(255,255,255,0.4); backdrop-filter: blur(12px); padding: 4.5rem; border-radius: 50px; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 40px 80px -20px rgba(0,0,0,0.06); position: relative; z-index: 2;">
+        <div style="margin-bottom: 4rem; display: flex; align-items: center; justify-content: space-between;">
+            <h2 style="font-weight: 1000; color: #0f172a; letter-spacing: -0.05em; font-size: 2.5rem; line-height: 1;">Recent Intelligence Activity</h2>
+            {% if attempts %}
+            <a href="{% url 'available_quizzes' %}" style="font-weight: 900; color: #4f46e5; font-size: 1.2rem; text-decoration: none; display: flex; align-items: center; gap: 12px; transition: all 0.3s ease;">View All Modules <i class="fa-solid fa-arrow-right"></i></a>
+            {% endif %}
+        </div>
+    
+        {% if attempts %}
+    <div class="premium-table-wrapper" style="box-shadow: 0 25px 50px rgba(0,0,0,0.03); border: none; border-radius: 40px; overflow-x: auto; background: white;">
+            <table class="premium-table">
+                <thead>
+                    <tr style="border-bottom: 2px solid #f1f5f9; background: #f8fafc;">
+                        <th style="font-size: 0.95rem; padding: 2.25rem 1.75rem; font-weight: 1000; color: #1e293b; text-transform: uppercase; letter-spacing: 0.12em;">Intelligence Module</th>
+                        <th style="font-size: 0.95rem; padding: 0 1.75rem; font-weight: 1000; color: #1e293b; text-transform: uppercase; letter-spacing: 0.12em;">Evaluation Date</th>
+                        <th style="font-size: 0.95rem; padding: 0 1.75rem; font-weight: 1000; color: #1e293b; text-transform: uppercase; letter-spacing: 0.12em;">Field Category</th>
+                        <th style="font-size: 0.95rem; padding: 0 1.75rem; font-weight: 1000; color: #1e293b; text-transform: uppercase; letter-spacing: 0.12em;">Core Score</th>
+                        <th style="text-align: right; font-size: 0.95rem; padding-right: 2rem; font-weight: 1000; color: #1e293b; text-transform: uppercase; letter-spacing: 0.12em;">Command</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts %}
+                    <tr class="activity-row" style="transition: all 0.3s ease;">
+                        <td style="padding: 2.5rem 1.75rem;">
+                            <div style="font-weight: 1000; color: #0f172a; font-size: 1.4rem; margin-bottom: 0.4rem; letter-spacing: -0.04em;">{{ attempt.quiz.title }}</div>
+                            <div style="font-size: 0.9rem; color: #64748b; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em;">UID: #{{ attempt.quiz.id }}</div>
+                        </td>
+                        <td style="padding: 0 1.75rem;">
+                            <div style="font-weight: 850; color: #475569; font-size: 1.15rem; letter-spacing: -0.01em;">{{ attempt.completed_at|date:"M d, Y" }}</div>
+                            <div style="font-size: 0.9rem; color: #94a3b8; font-weight: 700;">{{ attempt.completed_at|time:"H:i" }}</div>
+                        </td>
+                        <td style="padding: 0 1.75rem;">
+                            <span style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0369a1; padding: 0.8rem 1.75rem; border-radius: 16px; font-size: 0.9rem; font-weight: 1000; text-transform: uppercase; letter-spacing: 0.1em;">
+                                {{ attempt.quiz.category }}
+                            </span>
+                        </td>
+                        <td style="padding: 0 1.75rem;">
+                            <div style="font-weight: 1000; color: #0f172a; font-size: 2rem; letter-spacing: -0.06em;">
+                                {{ attempt.score }}<span style="font-size:1.15rem; color: #94a3b8; font-weight: 800; margin-left: 3px;">/{{ attempt.total_marks }}</span>
+                            </div>
+                        </td>
+                        <td style="text-align: right; padding-right: 2rem;">
+                            <a href="{% url 'quiz_result' attempt.id %}" class="btn" style="background: #f1f5f9; color: #475569; padding: 1.1rem 2rem; font-size: 1.05rem; border-radius: 22px; font-weight: 1000; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                                Results <i class="fa-solid fa-chart-pie" style="margin-left: 10px;"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+    <div class="form-card" style="text-align: center; padding: 7rem 2rem; border: 2px dashed #e2e8f0; background: #f8fafc; border-radius: 30px;">
+        <div style="width: 110px; height: 110px; background: white; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2.5rem; font-size: 3rem; box-shadow: var(--shadow-md);">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <h3 style="font-size: 1.75rem; font-weight: 850; margin-bottom: 1rem; color: var(--text-main);">Begin Your Learning Journey</h3>
+        <p style="color: var(--text-muted); max-width: 450px; margin: 0 auto 3rem; font-size: 1.1rem; line-height: 1.6; font-weight: 500;">Take your first step towards excellence. Choose from our wide range of professional certification quizzes.</p>
+        <a href="{% url 'available_quizzes' %}" class="btn btn-primary btn-lg" style="padding: 1.25rem 3rem; border-radius: 18px; font-weight: 800;">
+            Launch First Assessment <i class="fa-solid fa-rocket" style="margin-left: 12px;"></i>
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+
+{% endblock %}
+
+

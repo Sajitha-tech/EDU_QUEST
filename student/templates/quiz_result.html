@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Assessment Result | EduQuest{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="content-container fade-in" style="padding-top: 5rem; padding-bottom: 6rem; max-width: 800px;">
+    <div class="form-card" style="padding: 0; overflow: hidden; border: none; box-shadow: var(--shadow-lg);">
+        <!-- Result Header -->
+        <div style="background: var(--gradient); padding: 4rem 2rem; text-align: center; color: white; position: relative;">
+            <div style="position: absolute; top: 20px; right: 20px; font-size: 5rem; color: rgba(255,255,255,0.1);">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            
+            <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.5rem; backdrop-filter: blur(10px);">
+                <i class="fa-solid fa-check-double"></i>
+            </div>
+            
+            <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.02em;">
+                Assessment Completed!
+            </h1>
+            <p style="opacity: 0.9; font-size: 1.1rem; font-weight: 500;">You've successfully finalized the <strong>{{ attempt.quiz.title }}</strong> module.</p>
+        </div>
+
+        <div style="padding: 3rem 4rem; text-align: center;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+                <div style="padding: 1.5rem; background: #f8fafc; border-radius: 20px; border: 1.5px solid var(--border);">
+                    <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Total Points</div>
+                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--text-main);">
+                        {{ attempt.score }}<span style="font-size: 1.25rem; color: var(--text-muted); font-weight: 700;">/{{ attempt.total_marks }}</span>
+                    </div>
+                </div>
+                <div style="padding: 1.5rem; background: #f8fafc; border-radius: 20px; border: 1.5px solid var(--border);">
+                    <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Accuracy</div>
+                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--primary);">
+                        {% widthratio attempt.score attempt.total_marks 100 %}<span style="font-size: 1.25rem; font-weight: 700;">%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Bar -->
+            <div style="margin-bottom: 4rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-weight: 700; color: var(--text-main); font-size: 0.9rem;">
+                    <span>Overall Proficiency</span>
+                    <span>Evaluation Recorded</span>
+                </div>
+                <div style="height: 12px; background: #e2e8f0; border-radius: 20px; overflow: hidden;">
+                    <div style="height: 100%; background: var(--gradient); width: {% widthratio attempt.score attempt.total_marks 100 %}%; transition: width 1s ease-out;"></div>
+                </div>
+            </div>
+
+
+            <div style="display: flex; gap: 1rem; flex-direction: column;">
+                <a href="{% url 'available_quizzes' %}" class="btn btn-primary btn-lg" style="justify-content: center; width: 100%;">
+                    Browse Other Courses <i class="fa-solid fa-arrow-right" style="margin-left: 10px;"></i>
+                </a>
+                <a href="{% url 'student_dashboard' %}" class="btn btn-outline" style="justify-content: center; width: 100%; border-width: 2px;">
+                    Return to My Dashboard
+                </a>
+            </div>
+            
+            <p style="margin-top: 3rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
+                <i class="fa-solid fa-shield-halved" style="margin-right: 5px;"></i> This result has been securely recorded to your academic transcript.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

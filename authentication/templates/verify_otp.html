@@ -1,0 +1,101 @@
+
+    {% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="user-icon" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6);">
+            <i class="fa fa-shield-alt"></i>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message" style="margin-top: 30px;">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <h2 class="auth-title" style="margin-top: 20px;">OTP Verification</h2>
+        <p class="auth-subtext">Enter the 6-digit OTP sent to your email</p>
+
+        <form method="POST" id="otpForm" style="margin-top: 20px;">
+            {% csrf_token %}
+
+            <div class="otp-wrapper" style="margin-bottom: 35px;">
+                <input type="text" maxlength="1" class="otp-box" required>
+                <input type="text" maxlength="1" class="otp-box" required>
+                <input type="text" maxlength="1" class="otp-box" required>
+                <input type="text" maxlength="1" class="otp-box" required>
+                <input type="text" maxlength="1" class="otp-box" required>
+                <input type="text" maxlength="1" class="otp-box" required>
+            </div>
+
+            <!-- Hidden full OTP value -->
+            <input type="hidden" name="otp" id="fullOtp">
+
+            <div class="timer">
+                Resend OTP in <span id="countdown" style="font-weight: 700; color: #6366f1;">60</span> seconds
+            </div>
+
+            <div style="text-align:center; margin-bottom:25px;">
+                <button type="button" id="resendBtn" class="resend-btn" disabled>
+                    <i class="fa fa-redo-alt"></i> Resend OTP
+                </button>
+            </div>
+
+            <button type="submit" class="login-btn">VERIFY OTP</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const inputs = document.querySelectorAll(".otp-box");
+    const hiddenInput = document.getElementById("fullOtp");
+
+    // Auto move
+    inputs.forEach((input, index) => {
+        input.addEventListener("input", (e) => {
+            if (e.target.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+            updateOtp();
+        });
+
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && index > 0 && !input.value) {
+                inputs[index - 1].focus();
+            }
+        });
+    });
+
+    function updateOtp() {
+        let otp = "";
+        inputs.forEach(input => otp += input.value);
+        hiddenInput.value = otp;
+    }
+
+    // Countdown Timer
+    let timeLeft = 60;
+    const countdown = document.getElementById("countdown");
+    const resendBtn = document.getElementById("resendBtn");
+
+    const timer = setInterval(() => {
+        timeLeft--;
+        countdown.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            resendBtn.disabled = false;
+            countdown.textContent = "0";
+        }
+    }, 1000);
+
+    resendBtn.addEventListener("click", () => {
+        window.location.href = "{% url 'forgot_password' %}";
+    });
+</script>
+{% endblock %}

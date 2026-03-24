@@ -1,0 +1,211 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block admin_content %}
+<div class="fade-in">
+    <!-- Ultra-Premium Educator Hero Card -->
+    <div class="welcome-card-premium" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); padding: 4rem; border-radius: 40px; margin-bottom: 5rem; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 40px 80px -20px rgba(79, 70, 233, 0.4); border: 1px solid rgba(255,255,255,0.1);">
+        <div style="position: relative; z-index: 2; max-width: 800px;">
+            <span style="background: rgba(255,255,255,1); color: #4f46e5; padding: 0.6rem 1.5rem; border-radius: 20px; font-weight: 1000; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 2rem; display: inline-block; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">Educator Portal 2026</span>
+            <h1 style="color: white; font-size: 4rem; font-weight: 1000; letter-spacing: -0.06em; margin-bottom: 1.5rem; line-height: 1.1; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));">
+                Empower with <br><span style="color: #fcd34d;">EduQuest-</span> Intelligence Modules
+            </h1>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.25rem; line-height: 1.6; font-weight: 600; margin-bottom: 3.5rem; letter-spacing: -0.01em;">
+                Manage assessments, track performance, and design the future of learning. Your tools for excellence are ready.
+            </p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="{% url 'create_quiz' %}" class="btn" style="background: #fcd34d; color: #1e1b4b; padding: 1.25rem 2.8rem; border-radius: 20px; font-weight: 1000; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(252, 211, 77, 0.3); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                    <i class="fa-solid fa-plus-circle"></i> Create New Module
+                </a>
+            </div>
+        </div>
+        
+        <!-- Animated Background Element -->
+        <div style="position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); font-size: 24rem; color: rgba(255,255,255,0.08); filter: blur(2px);">
+            <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <div style="position: absolute; left: -10%; bottom: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%); border-radius: 50%;"></div>
+    </div>
+
+    <!-- Navigation & Content Filter -->
+    <div style="margin-bottom: 4rem;">
+        <div class="tabs" style="background: white; padding: 0.6rem; border-radius: 28px; border: 1.5px solid rgba(0,0,0,0.06); display: flex; gap: 0.75rem; box-shadow: 0 15px 40px rgba(0,0,0,0.03); width: 880px;">
+            <button class="active" onclick="switchTab('quizzes', this)" style="flex: 1; height: 65px; font-weight: 1000; letter-spacing: -0.01em; border-radius: 20px; transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1); cursor: pointer; border: none; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap;">
+                <i class="fa-solid fa-layer-group"></i> My Quizzes
+            </button>
+            <button onclick="switchTab('reports', this)" style="flex: 1; height: 65px; font-weight: 1000; letter-spacing: -0.01em; border-radius: 20px; transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1); cursor: pointer; border: none; font-size: 1.05rem; background: transparent; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap;">
+                <i class="fa-solid fa-chart-line"></i> Quiz Reports
+            </button>
+            <button onclick="switchTab('students', this)" style="flex: 1; height: 65px; font-weight: 1000; letter-spacing: -0.01em; border-radius: 20px; transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1); cursor: pointer; border: none; font-size: 1.05rem; background: transparent; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap;">
+                <i class="fa-solid fa-users-viewfinder"></i> Registered Students
+            </button>
+        </div>
+    </div>
+
+    <!-- Content Sections -->
+    <div id="quizzes-section" class="tab-content active">
+        <div class="quiz-grid" style="gap: 3rem;">
+            {% for quiz in quizzes %}
+            {% with cat=quiz.category|lower %}
+            <div class="quiz-card-premium" style="--accent: {% if 'programming' in cat %}linear-gradient(135deg, #6366f1, #a855f7){% elif 'science' in cat %}linear-gradient(135deg, #10b981, #059669){% else %}linear-gradient(135deg, #fb923c, #f97316){% endif %};">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; margin-top: 1rem;">
+                    <span style="background: {% if 'programming' in cat %}rgba(99, 102, 241, 0.1){% elif 'science' in cat %}rgba(16, 185, 129, 0.1){% else %}rgba(249, 115, 22, 0.1){% endif %}; color: {% if 'programming' in cat %}#4f46e5{% elif 'science' in cat %}#059669{% else %}#ea580c{% endif %}; padding: 0.7rem 1.4rem; border-radius: 14px; font-weight: 900; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-circle-check"></i> Published
+                    </span>
+                    <span style="font-weight: 850; color: #94a3b8; font-size: 0.9rem; letter-spacing: 0.05em;">ID: #{{ quiz.id }}</span>
+                </div>
+                
+                <h3 style="font-size: 1.8rem; font-weight: 1000; color: #0f172a; margin-bottom: 0.8rem; letter-spacing: -0.04em; line-height: 1.2;">{{ quiz.title }}</h3>
+                <div style="display: flex; align-items: center; gap: 10px; color: #64748b; font-weight: 800; font-size: 1rem; margin-bottom: 2.5rem; text-transform: uppercase; letter-spacing: 0.08em;">
+                    <i class="fa-solid fa-tags" style="color: #cbd5e1;"></i> {{ quiz.category }}
+                </div>
+                
+                <div style="background: #f8fafc; border-radius: 20px; padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.5rem; border: 1px solid rgba(0,0,0,0.02);">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <i class="fa-regular fa-clock" style="color: #6366f1; font-size: 1.3rem;"></i>
+                        <span style="font-weight: 1000; color: #1e293b; font-size: 1.1rem;">{{ quiz.duration }} <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 800; text-transform: uppercase;">Mins</span></span>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.05); width: 2px; height: 25px;"></div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <i class="fa-regular fa-star" style="color: #fcd34d; font-size: 1.3rem;"></i>
+                        <span style="font-weight: 1000; color: #1e293b; font-size: 1.1rem;">{{ quiz.total_marks }} <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 800; text-transform: uppercase;">Pts</span></span>
+                    </div>
+                </div>
+                
+                <div class="card-footer" style="padding-top: 2rem; border-top: 1.5px solid #f1f5f9; display: flex; gap: 1.25rem;">
+                    <a href="{% url 'edit_quiz' quiz.id %}" class="btn btn-outline" style="flex: 1; padding: 1.1rem 0; border-radius: 18px; font-weight: 1000; border: 2px solid #f1f5f9; background: white; color: #475569; transition: all 0.3s ease;">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit Module
+                    </a>
+                </div>
+            </div>
+            {% endwith %}
+            {% empty %}
+            <div class="form-card" style="text-align: center; grid-column: 1 / -1; padding: 8rem 2rem; border-radius: 40px; border: 2px dashed #e2e8f0; background: transparent; box-shadow: none;">
+                <div style="width: 100px; height: 100px; background: #eef2ff; color: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 2.5rem; box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h3 style="font-size: 2rem; font-weight: 1000; color: #1e293b; margin-bottom: 1rem;">No modules discovered</h3>
+                <p style="color: #64748b; font-size: 1.1rem; font-weight: 600; margin-bottom: 3rem;">Ready to challenge your students? Design your first module today.</p>
+                <a href="{% url 'create_quiz' %}" class="btn btn-primary" style="padding: 1.2rem 3rem; border-radius: 20px; font-weight: 900;">
+                    <i class="fa-solid fa-plus-circle"></i> Create Your First Module
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Reports Section -->
+    <div id="reports-section" class="tab-content" style="display: none;">
+        <div class="premium-table-wrapper" style="border-radius: 40px; border: none; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.06); overflow: hidden; background: white; padding: 1rem;">
+            <table class="premium-table">
+                <thead>
+                    <tr>
+                        <th style="padding: 2.5rem 2rem; border-radius: 30px 0 0 30px; background: #f8fafc;">Student Identity</th>
+                        <th style="background: #f8fafc;">Module Analyzed</th>
+                        <th style="background: #f8fafc;">Proficiency Score</th>
+                        <th style="background: #f8fafc; border-radius: 0 30px 30px 0;">Completion Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts %}
+                    <tr style="transition: all 0.3s ease;">
+                        <td style="padding: 2rem;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div style="width: 45px; height: 45px; border-radius: 15px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #6366f1; font-weight: 900; font-size: 1.1rem;">
+                                    {{ attempt.student.username|slice:":1"|upper }}
+                                </div>
+                                <div>
+                                    <div style="font-weight: 1000; color: #0f172a; font-size: 1rem;">{{ attempt.student.get_full_name|default:attempt.student.username }}</div>
+                                    <div style="font-size: 0.8rem; color: #94a3b8; font-weight: 700;">@{{ attempt.student.username }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="font-weight: 900; color: #334155;">{{ attempt.quiz.title }}</td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="font-weight: 1000; color: #0f172a; font-size: 1.2rem;">{{ attempt.score }}</div>
+                                <div style="color: #94a3b8; font-weight: 800; font-size: 0.9rem;">/ {{ attempt.total_marks }}</div>
+                                <div style="margin-left: 10px; padding: 4px 10px; border-radius: 8px; background: {% if attempt.score >= attempt.total_marks|add:0|divisibleby:2 %}#dcfce7; color: #059669;{% else %}#fee2e2; color: #dc2626;{% endif %} font-size: 0.75rem; font-weight: 900;">
+                                    {% if attempt.score >= attempt.total_marks|add:0|divisibleby:2 %}PASSED{% else %}FAILED{% endif %}
+                                </div>
+                            </div>
+                        </td>
+                        <td style="color: #64748b; font-weight: 700;">{{ attempt.completed_at|date:"M d, Y | H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" style="text-align: center; padding: 5rem; color: #94a3b8; font-weight: 700;">No analytical reports found in system registry.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Students Section -->
+    <div id="students-section" class="tab-content" style="display: none;">
+        <div class="premium-table-wrapper" style="border-radius: 40px; border: none; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.06); overflow: hidden; background: white; padding: 1rem;">
+            <table class="premium-table">
+                <thead>
+                    <tr>
+                        <th style="padding: 2.5rem 2rem; border-radius: 30px 0 0 30px; background: #f8fafc;">Full Name & ID</th>
+                        <th style="background: #f8fafc;">Academic Path</th>
+                        <th style="background: #f8fafc;">Contact Intel</th>
+                        <th style="background: #f8fafc; border-radius: 0 30px 30px 0;">Registry Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr style="transition: all 0.3s ease;">
+                        <td style="padding: 2rem;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div style="width: 45px; height: 45px; border-radius: 15px; background: #eef2ff; display: flex; align-items: center; justify-content: center; color: #4f46e5; font-weight: 900; font-size: 1.1rem;">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 1000; color: #0f172a; font-size: 1rem;">{{ student.get_full_name|default:student.username }}</div>
+                                    <div style="font-size: 0.8rem; color: #6366f1; font-weight: 900;">ID: {{ student.student_id|default:"N/A" }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div style="font-weight: 1000; color: #334155; font-size: 0.95rem;">{{ student.course|default:"General Study" }}</div>
+                            <div style="font-size: 0.8rem; color: #94a3b8; font-weight: 700;">{{ student.department|default:"Standard" }}</div>
+                        </td>
+                        <td>
+                            <div style="font-weight: 800; color: #1e293b; font-size: 0.95rem;">{{ student.email }}</div>
+                            <div style="font-size: 0.8rem; color: #94a3b8; font-weight: 700;">{{ student.phone }}</div>
+                        </td>
+                        <td style="color: #64748b; font-weight: 700;">{{ student.date_joined|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" style="text-align: center; padding: 5rem; color: #94a3b8; font-weight: 700;">No student profiles registered in system database.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(section, btn) {
+        // Toggle Buttons
+        document.querySelectorAll('.tabs button').forEach(b => {
+            b.classList.remove('active');
+            b.style.background = 'transparent';
+            b.style.color = '#64748b';
+            b.style.boxShadow = 'none';
+        });
+        btn.classList.add('active');
+        btn.style.background = 'white';
+        btn.style.color = '#6366f1';
+        btn.style.boxShadow = '0 10px 20px rgba(0,0,0,0.05)';
+
+        // Toggle Sections
+        document.querySelectorAll('.tab-content').forEach(s => {
+            s.style.display = 'none';
+        });
+        document.getElementById(section + '-section').style.display = 'block';
+    }
+</script>
+
+
+{% endblock %}
