@@ -1,9 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import Quiz, Question
-from student.models import Attempt
+from student.models import Attempt, Feedback
+from django.db.models import Avg, Count, Max
 from authentication.models import User
-
 
 @login_required
 def dashboard(request):
@@ -11,10 +11,22 @@ def dashboard(request):
     attempts = Attempt.objects.all().order_by('-completed_at')
     students = User.objects.filter(role='student').order_by('-date_joined')
     
+    quiz_performance = Quiz.objects.annotate(
+        attempt_count=Count('attempt'),
+        average_score=Avg('attempt__score'),
+        highest_score=Max('attempt__score')
+    ).order_by('-attempt_count')
+
+    top_scorers = Attempt.objects.select_related('student', 'quiz').order_by('-score')[:10]
+    feedbacks = Feedback.objects.select_related('student', 'quiz').order_by('-created_at')
+    
     return render(request, "dashboard.html", {
         "quizzes": quizzes,
         "attempts": attempts,
-        "students": students
+        "students": students,
+        "quiz_performance": quiz_performance,
+        "top_scorers": top_scorers,
+        "feedbacks": feedbacks
     })
 
 
@@ -23,19 +35,32 @@ def create_quiz(request):
     if request.method == "POST":
         title = request.POST.get("title")
         category = request.POST.get("category")
-        duration = request.POST.get("duration")
-        total_marks = int(request.POST.get("total_marks") or 0)
+        difficulty_level = request.POST.get("difficulty_level", "Medium")
+        duration_easy = request.POST.get("duration_easy", 0)
+        duration_medium = request.POST.get("duration_medium", 0)
+        duration_hard = request.POST.get("duration_hard", 0)
+        
+        marks_easy = int(request.POST.get("marks_easy") or 0)
+        marks_medium = int(request.POST.get("marks_medium") or 0)
+        marks_hard = int(request.POST.get("marks_hard") or 0)
 
         quiz = Quiz.objects.create(
             title=title,
             category=category,
-            duration=duration,
-            total_marks=total_marks,
+            difficulty_level=difficulty_level,
+            duration_easy=duration_easy,
+            duration_medium=duration_medium,
+            duration_hard=duration_hard,
+            marks_easy=marks_easy,
+            marks_medium=marks_medium,
+            marks_hard=marks_hard,
             number_of_questions=0
         )
 
         i = 1
-        total_added_marks = 0
+        added_easy = 0
+        added_medium = 0
+        added_hard = 0
         question_count = 0
 
         while True:
@@ -43,8 +68,14 @@ def create_quiz(request):
             if not question_text:
                 break
 
+            q_diff = request.POST.get(f"difficulty_{i}", "Medium")
             marks = int(request.POST.get(f"marks_{i}") or 0)
-            if total_added_marks + marks > total_marks:
+
+            if q_diff == "Easy" and added_easy + marks > marks_easy:
+                break
+            elif q_diff == "Medium" and added_medium + marks > marks_medium:
+                break
+            elif q_diff in ["Hard", "Difficult"] and added_hard + marks > marks_hard:
                 break
 
             Question.objects.create(
@@ -55,10 +86,17 @@ def create_quiz(request):
                 option_c=request.POST.get(f"c_{i}"),
                 option_d=request.POST.get(f"d_{i}"),
                 correct_answer=request.POST.get(f"correct_{i}"),
+                difficulty_level=q_diff,
                 marks=marks
             )
 
-            total_added_marks += marks
+            if q_diff == "Easy":
+                added_easy += marks
+            elif q_diff == "Medium":
+                added_medium += marks
+            else:
+                added_hard += marks
+
             question_count += 1
             i += 1
 
@@ -77,16 +115,29 @@ def edit_quiz(request, quiz_id):
     if request.method == "POST":
         quiz.title = request.POST.get("title")
         quiz.category = request.POST.get("category")
-        quiz.duration = request.POST.get("duration")
-        total_marks = int(request.POST.get("total_marks") or 0)
+        quiz.difficulty_level = request.POST.get("difficulty_level", "Medium")
+        duration_easy = request.POST.get("duration_easy", 0)
+        duration_medium = request.POST.get("duration_medium", 0)
+        duration_hard = request.POST.get("duration_hard", 0)
+        
+        marks_easy = int(request.POST.get("marks_easy") or 0)
+        marks_medium = int(request.POST.get("marks_medium") or 0)
+        marks_hard = int(request.POST.get("marks_hard") or 0)
 
-        quiz.total_marks = total_marks
+        quiz.duration_easy = duration_easy
+        quiz.duration_medium = duration_medium
+        quiz.duration_hard = duration_hard
+        quiz.marks_easy = marks_easy
+        quiz.marks_medium = marks_medium
+        quiz.marks_hard = marks_hard
         quiz.save()
 
         Question.objects.filter(quiz=quiz).delete()
 
         i = 1
-        total_added_marks = 0
+        added_easy = 0
+        added_medium = 0
+        added_hard = 0
         question_count = 0
 
         while True:
@@ -94,8 +145,14 @@ def edit_quiz(request, quiz_id):
             if not question_text:
                 break
 
+            q_diff = request.POST.get(f"difficulty_{i}", "Medium")
             marks = int(request.POST.get(f"marks_{i}") or 0)
-            if total_added_marks + marks > total_marks:
+
+            if q_diff == "Easy" and added_easy + marks > marks_easy:
+                break
+            elif q_diff == "Medium" and added_medium + marks > marks_medium:
+                break
+            elif q_diff in ["Hard", "Difficult"] and added_hard + marks > marks_hard:
                 break
 
             Question.objects.create(
@@ -106,10 +163,17 @@ def edit_quiz(request, quiz_id):
                 option_c=request.POST.get(f"c_{i}"),
                 option_d=request.POST.get(f"d_{i}"),
                 correct_answer=request.POST.get(f"correct_{i}"),
+                difficulty_level=q_diff,
                 marks=marks
             )
 
-            total_added_marks += marks
+            if q_diff == "Easy":
+                added_easy += marks
+            elif q_diff == "Medium":
+                added_medium += marks
+            else:
+                added_hard += marks
+
             question_count += 1
             i += 1
 

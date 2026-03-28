@@ -9,51 +9,52 @@
 
 
 <div class="login-container">
-
     <div class="login-card">
-
         <div class="user-icon">
             <i class="fa fa-user"></i>
         </div>
 
-       <form method="POST">
-{% csrf_token %}
-{% if messages %}
-    {% for message in messages %}
-        <div class="message {{ message.tags }}">
-            {{ message }}
+        <form method="POST">
+            {% csrf_token %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="form-group">
+                <label>Username</label>
+                <div class="input-group">
+                    <i class="fa fa-user"></i>
+                    <input type="text" name="username" placeholder="Enter your username" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <div class="input-group">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                    <i class="fa fa-eye toggle-password" onclick="togglePassword()"></i>
+                </div>
+            </div>
+
+            <div class="login-options">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary);"> Remember me
+                </label>
+                <a href="{% url 'forgot_password' %}" style="color: var(--primary); text-decoration: none; font-weight: 600;">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">LOGIN TO ACCOUNT</button>
+        </form>
+
+        <div class="auth-links">
+            <p>Don't have an account? <a href="{% url 'signup' %}">Register here</a></p>
         </div>
-    {% endfor %}
-{% endif %}
-<div class="input-group">
-<i class="fa fa-user"></i>
-<input type="text" name="username" placeholder="Username" required>
-</div>
-
-<div class="input-group">
-<i class="fa fa-lock"></i>
-<input type="password" name="password" id="password" placeholder="Password" required>
-<i class="fa fa-eye toggle-password" onclick="togglePassword()"></i>
-</div>
-
-<div class="login-options">
-<label>
-<input type="checkbox"> Remember me
-</label>
-
-<a href="{% url 'forgot_password' %}">Forgot password?</a>
-</div>
-
-<button type="submit" class="login-btn">LOGIN</button>
-
-</form>
-
-        <div class="auth-links" style="text-align:center; margin-top:25px;">
-            <p>Don't have an account? <a href="{% url 'signup' %}" style="color:#6366f1; text-decoration:none; font-weight:600;">Register here</a></p>
-        </div>
-
     </div>
-
 </div>
 
 <script>

@@ -1,0 +1,191 @@
+/* Premium Quiz Architect Styling - v2 Optimized */
+:root {
+    --primary: #7c3aed; /* Purple */
+    --primary-hover: #6d28d9;
+    --navy: #1e1b4b;
+    --bg-main: #f3f4f6;
+    --text-dark: #1e1b4b;
+    --border: #e2e8f0;
+    --radius-xl: 28px;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --shadow-lifted: 0 4px 0 rgba(0,0,0,0.1);
+}
+
+/* Layout Utilities */
+.architect-flex-row {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.architect-header-compact {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 1.5rem;
+    align-items: flex-end;
+    background: #f8fafc;
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+}
+
+/* Hero Section */
+.architect-hero {
+    background: var(--navy);
+    padding: 3rem 4rem;
+    border-radius: var(--radius-xl);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    border-bottom: 8px solid var(--primary);
+}
+
+.hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Form Components */
+.form-container-premium {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 3rem; /* Reduced padding */
+    box-shadow: var(--shadow-premium);
+    border: 1px solid var(--border);
+    margin-bottom: 4rem;
+}
+
+.premium-input {
+    width: 100%;
+    padding: 1rem 1.4rem; /* Slightly more compact */
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.premium-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 6px var(--primary-light);
+}
+
+.premium-label {
+    font-size: 0.75rem; /* More compact */
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+    display: block;
+}
+
+/* Question Cards V3 - Horizontal Layout */
+.question-card-v3 {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1.8rem; /* Tighter padding */
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-premium);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.question-card-v3:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary-light);
+}
+
+.vertical-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.stem-area {
+    width: 100%;
+}
+
+.options-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.options-grid-compact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.metadata-row-compact {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Equal split for vertical flow */
+    gap: 1.5rem;
+    background: #f8fafc;
+    padding: 1.2rem 1.6rem;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Actions */
+.btn-premium {
+    background: var(--primary);
+    color: white;
+    padding: 1.1rem 2.2rem;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    border-bottom: 4px solid #5b21b6;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.btn-premium:hover {
+    transform: translateY(-2px);
+    border-bottom-width: 6px;
+    filter: brightness(1.1);
+}
+
+.btn-premium:active {
+    transform: translateY(2px);
+    border-bottom-width: 0;
+}
+
+.badge-premium {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.5rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+/* Animations */
+.fade-in { animation: fadeIn 0.8s ease-out; }
+.slide-up { animation: slideUp 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}

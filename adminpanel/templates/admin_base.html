@@ -4,33 +4,35 @@
 {% block title %}Admin Dashboard | EduQuest{% endblock %}
 
 {% block navbar %}
-<!-- Global Navbar Hidden for Admin Panel -->
+<!-- Global Navbar Hidden for Admin Panel (Using dedicated admin navbar) -->
 {% endblock %}
 
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/admin.css' %}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <div class="admin-wrapper">
-    <!-- Admin Sidebar/Navbar -->
+    <!-- Admin Sidebar/Header -->
     <header class="admin-navbar">
         <div class="nav-container">
             <div class="logo">
-                <i class="fa-solid fa-cube"></i>
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
                 <div class="logo-text">
                     <span class="brand">EduQuest</span>
-                    <span class="badge">ADMIN</span>
+                    <span class="badge">ADMIN PANEL</span>
                 </div>
             </div>
             
             <nav class="admin-nav-links">
                 <a href="{% url 'dashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
-                    <i class="fa-solid fa-chart-pie"></i>
-                    <span>Dashboard</span>
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Overview</span>
                 </a>
                 <a href="{% url 'create_quiz' %}" class="nav-item {% if request.resolver_match.url_name == 'create_quiz' %}active{% endif %}">
-                    <i class="fa-solid fa-plus"></i>
+                    <i class="fa-solid fa-plus-circle"></i>
                     <span>Create Quiz</span>
                 </a>
             </nav>
@@ -38,11 +40,11 @@
             <div class="nav-right">
                 <div class="user-profile">
                     <div class="avatar">
-                        <i class="fa-solid fa-user-tie"></i>
+                        <i class="fa-solid fa-user-shield"></i>
                     </div>
                     <div class="user-info">
-                        <span class="user-name">{{ request.user.username|default:"Admin" }}</span>
-                        <span class="user-status">Online</span>
+                        <span class="user-name">{{ request.user.username|default:"Administrator" }}</span>
+                        <span class="user-role">System Admin</span>
                     </div>
                 </div>
                 <div class="divider"></div>
@@ -54,7 +56,7 @@
     </header>
 
     <main class="admin-content">
-        <div class="content-container">
+        <div class="content-container content-fade">
             {% block admin_content %}{% endblock %}
         </div>
     </main>

@@ -1,46 +1,48 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>{% block title %}EDU-Quiz{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduQuest | Intelligence Learning{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
 </head>
 
 <body>
 
-<!-- Navbar -->
 {% block navbar %}
 <nav class="navbar">
-    <div class="logo">EDU-Quiz</div>
-    <ul class="nav-links">
-        <li><a href="{% url 'home' %}">Home</a></li>
-        {% if user.is_authenticated %}
-            {% if user.role == 'admin' %}
-                <li><a href="{% url 'dashboard' %}">Admin Dashboard</a></li>
+    <div class="nav-container" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px;">
+        <a href="{% url 'home' %}" class="logo" style="text-decoration: none;">EduQuest</a>
+        
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            {% if user.is_authenticated %}
+                {% if user.role == 'admin' %}
+                    <li><a href="{% url 'dashboard' %}">Admin Panel</a></li>
+                {% else %}
+                    <li><a href="{% url 'student_dashboard' %}">My Dashboard</a></li>
+                    <li><a href="{% url 'available_quizzes' %}">Quizzes</a></li>
+                {% endif %}
+                <li><a href="{% url 'logout' %}" style="color: #ef4444;" title="Logout"><i class="fa fa-sign-out"></i></a></li>
             {% else %}
-                <li><a href="{% url 'student_dashboard' %}">My Dashboard</a></li>
-                <li><a href="{% url 'available_quizzes' %}">Quizzes</a></li>
+                <li><a href="{% url 'home' %}#about">About</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'signup' %}" class="btn" style="padding: 10px 25px; color: white !important; font-size: 14px; text-decoration: none;">Join Now</a></li>
             {% endif %}
-            <li><a href="{% url 'logout' %}">Logout</a></li>
-        {% else %}
-            <li><a href="{% url 'home' %}#about">About Platform</a></li>
-            <li><a href="{% url 'home' %}#services">Features</a></li>
-            <li><a href="{% url 'login' %}">Login</a></li>
-            <li><a href="{% url 'signup' %}">Register</a></li>
-        {% endif %}
-    </ul>
+        </ul>
+    </div>
 </nav>
 {% endblock %}
 
-
-
-<!-- Page Content -->
-{% block content %}
-
-{% endblock %}
+<main class="content-fade">
+    {% block content %}
+    {% endblock %}
+</main>
 
 </body>
 </html>

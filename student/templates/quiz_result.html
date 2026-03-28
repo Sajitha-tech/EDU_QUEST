@@ -1,71 +1,142 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Assessment Result | EduQuest{% endblock %}
+{% block title %}Assessment Analysis | EduQuest{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/student.css' %}">
+{% endblock %}
 
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<div class="student-dashboard-wrapper animate">
+    <div style="max-width: 900px; margin: 0 auto;">
+        
+        <div class="activity-container" style="padding: 0; overflow: hidden;">
+            <!-- Result Header — fixed with real color -->
+            <div style="background: var(--navy); padding: 3.5rem 2rem; text-align: center; color: white; position: relative; overflow: hidden;">
+                <!-- Decorative bg icon -->
+                <i class="fa-solid fa-trophy" style="position: absolute; top: 20px; right: 30px; font-size: 6rem; color: rgba(255,255,255,0.07);"></i>
+                <i class="fa-solid fa-star" style="position: absolute; bottom: 20px; left: 30px; font-size: 4rem; color: rgba(255,255,255,0.07);"></i>
 
-<div class="content-container fade-in" style="padding-top: 5rem; padding-bottom: 6rem; max-width: 800px;">
-    <div class="form-card" style="padding: 0; overflow: hidden; border: none; box-shadow: var(--shadow-lg);">
-        <!-- Result Header -->
-        <div style="background: var(--gradient); padding: 4rem 2rem; text-align: center; color: white; position: relative;">
-            <div style="position: absolute; top: 20px; right: 20px; font-size: 5rem; color: rgba(255,255,255,0.1);">
-                <i class="fa-solid fa-trophy"></i>
+                <!-- Check icon circle -->
+                <div style="width: 80px; height: 80px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; border: 4px solid rgba(255,255,255,0.2);">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                
+                <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem; letter-spacing: -0.04em;">
+                    🎉 Assessment Finalized
+                </h1>
+                <p style="opacity: 0.8; font-size: 1.05rem; font-weight: 600;">
+                    <i class="fa-solid fa-book-open" style="margin-right: 8px; color: var(--accent-yellow);"></i>
+                    Module: <strong>{{ attempt.quiz.title }}</strong>
+                </p>
             </div>
-            
-            <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.5rem; backdrop-filter: blur(10px);">
-                <i class="fa-solid fa-check-double"></i>
-            </div>
-            
-            <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.02em;">
-                Assessment Completed!
-            </h1>
-            <p style="opacity: 0.9; font-size: 1.1rem; font-weight: 500;">You've successfully finalized the <strong>{{ attempt.quiz.title }}</strong> module.</p>
-        </div>
 
-        <div style="padding: 3rem 4rem; text-align: center;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
-                <div style="padding: 1.5rem; background: #f8fafc; border-radius: 20px; border: 1.5px solid var(--border);">
-                    <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Total Points</div>
-                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--text-main);">
-                        {{ attempt.score }}<span style="font-size: 1.25rem; color: var(--text-muted); font-weight: 700;">/{{ attempt.total_marks }}</span>
+            <!-- Body -->
+            <div style="padding: 3rem; text-align: center;">
+
+                <!-- Stat Cards -->
+                <div class="stats-grid" style="margin-bottom: 2.5rem;">
+                    <!-- Points Earned -->
+                    <div class="stat-card" style="flex-direction: column; gap: 0.5rem; padding: 1.8rem;">
+                        <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; margin-bottom: 0.5rem;">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em;">Points Earned</div>
+                        <div style="font-size: 2.5rem; font-weight: 900; color: var(--text-dark);">
+                            {{ attempt.score }}<span style="font-size: 1.25rem; color: var(--text-muted);">/{{ attempt.total_marks }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Accuracy Metric -->
+                    <div class="stat-card" style="flex-direction: column; gap: 0.5rem; padding: 1.8rem;">
+                        <div style="width: 50px; height: 50px; background: #10b981; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; margin-bottom: 0.5rem;">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em;">Accuracy Metric</div>
+                        <div style="font-size: 2.5rem; font-weight: 900; color: var(--primary);">
+                            {% widthratio attempt.score attempt.total_marks 100 %}<span style="font-size: 1.25rem;">%</span>
+                        </div>
+                    </div>
+
+                    <!-- Time Taken -->
+                    <div class="stat-card" style="flex-direction: column; gap: 0.5rem; padding: 1.8rem;">
+                        <div style="width: 50px; height: 50px; background: #eab308; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; margin-bottom: 0.5rem;">
+                            <i class="fa-solid fa-stopwatch"></i>
+                        </div>
+                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em;">Time Taken</div>
+                        <div style="font-size: 2.5rem; font-weight: 900; color: var(--navy);">
+                            {{ attempt.time_taken_formatted }}
+                        </div>
                     </div>
                 </div>
-                <div style="padding: 1.5rem; background: #f8fafc; border-radius: 20px; border: 1.5px solid var(--border);">
-                    <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Accuracy</div>
-                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--primary);">
-                        {% widthratio attempt.score attempt.total_marks 100 %}<span style="font-size: 1.25rem; font-weight: 700;">%</span>
+
+                <!-- Proficiency Bar — fixed with real color -->
+                <div style="margin-bottom: 3rem; text-align: left; background: #f8fafc; border-radius: 18px; padding: 1.5rem; border: 2px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-weight: 800; color: var(--text-dark); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                        <span><i class="fa-solid fa-chart-line" style="color: var(--primary); margin-right: 8px;"></i>Proficiency Index ({{ attempt.difficulty_level }})</span>
+                        {% if passed %}
+                        <span style="color: #16a34a; display: flex; align-items: center; gap: 6px; background: #dcfce7; padding: 4px 12px; border-radius: 20px;">
+                            <i class="fa-solid fa-circle-check"></i> Passed ({{ percentage|floatformat:1 }}%)
+                        </span>
+                        {% else %}
+                        <span style="color: #ef4444; display: flex; align-items: center; gap: 6px; background: #fee2e2; padding: 4px 12px; border-radius: 20px;">
+                            <i class="fa-solid fa-circle-xmark"></i> Failed ({{ percentage|floatformat:1 }}%)
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div style="height: 16px; background: #e2e8f0; border-radius: 20px; overflow: hidden;">
+                        <div style="height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-cyan)); width: {% widthratio attempt.score attempt.total_marks 100 %}%; transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1); border-radius: 20px;"></div>
+                    </div>
+                    <div style="text-align: right; margin-top: 0.5rem; font-weight: 800; color: var(--primary); font-size: 0.9rem;">
+                        {% widthratio attempt.score attempt.total_marks 100 %}% Complete
                     </div>
                 </div>
-            </div>
 
-            <!-- Performance Bar -->
-            <div style="margin-bottom: 4rem;">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-weight: 700; color: var(--text-main); font-size: 0.9rem;">
-                    <span>Overall Proficiency</span>
-                    <span>Evaluation Recorded</span>
+                {% if not feedback_submitted %}
+                <!-- Feedback Form -->
+                <div style="background: white; border: 2px solid var(--border); border-bottom: 4px solid var(--border); border-radius: 18px; padding: 2rem; margin-bottom: 2rem; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <h3 style="font-size: 1.25rem; font-weight: 900; color: var(--navy); margin-bottom: 1rem;">Rate this Module <i class="fa-solid fa-star" style="color: var(--accent-yellow);"></i></h3>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; font-weight: 800; color: var(--text-dark); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em;">Rating (1-5)</label>
+                            <select name="rating" required style="width: 100%; padding: 0.8rem; border-radius: 12px; border: 2px solid var(--border); outline: none; font-weight: 700; background: #f8fafc;">
+                                <option value="5">5 - Excellent (Highly Recommended)</option>
+                                <option value="4">4 - Good</option>
+                                <option value="3">3 - Average</option>
+                                <option value="2">2 - Needs Improvement</option>
+                                <option value="1">1 - Poor</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-weight: 800; color: var(--text-dark); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em;">Comments (Optional)</label>
+                            <textarea name="comment" rows="3" style="width: 100%; padding: 0.8rem; border-radius: 12px; border: 2px solid var(--border); outline: none; font-family: inherit; resize: none; background: #f8fafc;" placeholder="Did you find the questions accurate?"></textarea>
+                        </div>
+                        <button type="submit" class="btn-playful" style="width: 100%; justify-content: center; padding: 1rem; border-radius: 12px;">Submit Feedback <i class="fa-solid fa-paper-plane" style="margin-left: 8px;"></i></button>
+                    </form>
                 </div>
-                <div style="height: 12px; background: #e2e8f0; border-radius: 20px; overflow: hidden;">
-                    <div style="height: 100%; background: var(--gradient); width: {% widthratio attempt.score attempt.total_marks 100 %}%; transition: width 1s ease-out;"></div>
+                {% else %}
+                <div style="background: #dcfce7; border: 2px solid #22c55e; border-bottom: 4px solid #16a34a; border-radius: 18px; padding: 1.5rem; margin-bottom: 2rem; color: #14532d; font-weight: 900; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <i class="fa-solid fa-circle-check" style="font-size: 1.5rem; margin-bottom: 8px; display: block;"></i> Feedback Successfully Submitted!
+                </div>
+                {% endif %}
+
+                <!-- Action Buttons -->
+                <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.2rem; max-width: 600px; margin: 0 auto 2rem;">
+                    <a href="{% url 'available_quizzes' %}" class="btn-playful" style="border-radius: 18px;">
+                        Explore Modules <i class="fa-solid fa-rocket" style="margin-left: 8px;"></i>
+                    </a>
+                    <a href="{% url 'student_dashboard' %}" class="btn-outline" style="justify-content: center; padding: 1.2rem; border-radius: 18px; font-weight: 800; color: var(--text-dark); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: white; border: 2px solid var(--border); border-bottom: 4px solid var(--border);">
+                        <i class="fa-solid fa-house"></i> Return to Hub
+                    </a>
+                </div>
+                
+                <div style="padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Result securely encrypted and recorded in EduQuest archives.
                 </div>
             </div>
-
-
-            <div style="display: flex; gap: 1rem; flex-direction: column;">
-                <a href="{% url 'available_quizzes' %}" class="btn btn-primary btn-lg" style="justify-content: center; width: 100%;">
-                    Browse Other Courses <i class="fa-solid fa-arrow-right" style="margin-left: 10px;"></i>
-                </a>
-                <a href="{% url 'student_dashboard' %}" class="btn btn-outline" style="justify-content: center; width: 100%; border-width: 2px;">
-                    Return to My Dashboard
-                </a>
-            </div>
-            
-            <p style="margin-top: 3rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
-                <i class="fa-solid fa-shield-halved" style="margin-right: 5px;"></i> This result has been securely recorded to your academic transcript.
-            </p>
         </div>
     </div>
 </div>
 {% endblock %}
-

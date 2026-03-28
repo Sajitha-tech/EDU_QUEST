@@ -2,98 +2,126 @@
 {% load static %}
 
 {% block admin_content %}
-<div class="fade-in slide-up" style="max-width: 1400px; margin: 0 auto; padding-top: 2rem;">
+<link rel="stylesheet" href="{% static 'css/quiz-architect.css' %}">
+<div class="fade-in slide-up" style="max-width: 1400px; margin: 0 auto; padding-top: 1.5rem;">
     <!-- Architect Hero Header -->
     <div class="architect-hero">
         <div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;">
             <div style="flex: 1;">
-                <div style="display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.9); font-weight: 850; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.25em; margin-bottom: 1.5rem;">
-                    <i class="fa-solid fa-compass-drafting" style="font-size: 1.1rem;"></i> Intelligence Studio
+                <div style="display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.9); font-weight: 850; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 1rem;">
+                    <i class="fa-solid fa-compass-drafting"></i> Intelligence Studio
                 </div>
-                <h1 style="font-size: 4rem; font-weight: 1000; color: white; margin-bottom: 1.2rem; letter-spacing: -0.05em; line-height: 1;">
+                <h1 style="font-size: 3.5rem; font-weight: 1000; color: white; margin-bottom: 0.8rem; letter-spacing: -0.05em; line-height: 1;">
                     Quiz Architect</h1>
-                <p style="font-size: 1.15rem; color: rgba(255,255,255,0.8); font-weight: 600; max-width: 600px; line-height: 1.6;">
-                    Engineer high-impact assessments with precision. Design your strategic intelligence modules below.</p>
+                <p style="font-size: 1.1rem; color: rgba(255,255,255,0.8); font-weight: 600; max-width: 600px;">
+                    Engineer high-impact assessments with precision. Design your strategic modules below.</p>
             </div>
         </div>
-
-        <!-- Animated Background Elements -->
         <div class="hero-glow" style="right: -10%; top: -20%;"></div>
-        <div class="hero-glow" style="left: -15%; bottom: -30%; width: 500px; height: 500px; opacity: 0.6;"></div>
+        <div class="hero-glow" style="left: -15%; bottom: -30%; width: 500px; height: 500px; opacity: 0.4;"></div>
     </div>
 
     <div class="form-container-premium">
         <form method="POST" id="createQuizForm">
             {% csrf_token %}
 
-            <!-- Core Configuration -->
-            <div style="margin-bottom: 4.5rem;">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;">
-                    <div style="width: 45px; height: 45px; background: var(--primary-light); color: var(--primary); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+            <!-- Compressed Core Configuration -->
+            <div style="margin-bottom: 3.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2rem;">
+                    <div style="width: 38px; height: 38px; background: var(--primary-light); color: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1rem;">
                         <i class="fa-solid fa-sliders"></i>
                     </div>
-                    <h3 style="font-size: 1.8rem; font-weight: 900; letter-spacing: -0.03em; color: var(--text-dark);">Core Configuration</h3>
+                    <h3 style="font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; color: var(--text-dark);">Core Configuration</h3>
                 </div>
 
-                <div class="form-group" style="margin-bottom: 2.5rem;">
-                    <label class="premium-label">Strategic Module Title</label>
-                    <input type="text" name="title" class="premium-input" placeholder="e.g. Advanced System Architecture Proficiency" required>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap: 2.5rem;">
+                <div class="architect-header-compact">
                     <div class="form-group">
-                        <label class="premium-label">Subject Taxonomy</label>
+                        <label class="premium-label">Strategic Module Title</label>
+                        <input type="text" name="title" class="premium-input" placeholder="e.g. Advanced System Architecture Proficiency" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="premium-label">Domain Taxonomy</label>
                         <select name="category" class="premium-input" style="appearance: none; cursor: pointer;" required>
                             <option value="">Select Domain</option>
-                            <option value="programming">Programming & Development</option>
-                            <option value="math">Mathematical Reasoning</option>
-                            <option value="science">Scientific Discovery</option>
-                            <option value="general">Global Intelligence</option>
+                            <option value="programming">Programming</option>
+                            <option value="math">Mathematics</option>
+                            <option value="science">Science</option>
+                            <option value="general">General Intelligence</option>
                         </select>
                     </div>
+                </div>
 
-                    <div class="form-group">
-                        <label class="premium-label">Time (Mins)</label>
-                        <input type="number" name="duration" class="premium-input" placeholder="Ex: 30" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="premium-label">Total Marks Cap</label>
-                        <input type="number" id="totalMarksInput" name="total_marks" class="premium-input" placeholder="Ex: 100" required>
+                <!-- Marks Cap -->
+                <div style="margin-top: 1.5rem; background: #f8fafc; padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
+                    <h4 style="margin-bottom: 1rem; color: var(--text-dark); font-weight: 800; font-size: 1.1rem;"><i class="fa-solid fa-star" style="color: var(--accent-yellow);"></i> MARKS CAP</h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="premium-label" style="color: #10b981;">Easy: [<span id="lbl_easy">25</span>]</label>
+                            <input type="number" id="marks_easy" name="marks_easy" class="premium-input" value="25" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="premium-label" style="color: #d97706;">Medium: [<span id="lbl_med">50</span>]</label>
+                            <input type="number" id="marks_medium" name="marks_medium" class="premium-input" value="50" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="premium-label" style="color: #ef4444;">Hard: [<span id="lbl_hard">75</span>]</label>
+                            <input type="number" id="marks_hard" name="marks_hard" class="premium-input" value="75" required>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Duration Settings -->
+                <div style="margin-top: 1.5rem; background: #f8fafc; padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
+                    <h4 style="margin-bottom: 1rem; color: var(--text-dark); font-weight: 800; font-size: 1.1rem;"><i class="fa-solid fa-clock" style="color: var(--primary);"></i> DURATION & TIME SETTINGS</h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="premium-label" style="color: #10b981;">Easy (Min)</label>
+                            <input type="number" name="duration_easy" class="premium-input" value="30" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="premium-label" style="color: #d97706;">Medium (Min)</label>
+                            <input type="number" name="duration_medium" class="premium-input" value="25" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="premium-label" style="color: #ef4444;">Hard (Min)</label>
+                            <input type="number" name="duration_hard" class="premium-input" value="20" required>
+                        </div>
+                    </div>
             </div>
 
-            <hr style="border: none; border-top: 1px solid var(--border); margin: 4rem 0;">
+            <hr style="border: none; border-top: 1px solid var(--border); margin: 3rem 0;">
 
             <!-- QUESTIONS SECTION -->
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3.5rem;">
-                    <div style="display: flex; align-items: center; gap: 1rem;">
-                        <div style="width: 45px; height: 45px; background: rgba(16, 185, 129, 0.1); color: #10b981; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
-                            <i class="fa-solid fa-microchip"></i>
-                        </div>
-                        <h3 style="font-size: 1.8rem; font-weight: 900; letter-spacing: -0.03em; color: var(--text-dark);">Question Modules</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 2rem;" class="difficulty-tabs">
+                    <button type="button" class="tab-btn active" data-tab="Easy" onclick="switchDifficultyTab('Easy', this)" style="flex: 1; padding: 1rem; border-radius: 12px; font-weight: 800; border: 2px solid currentColor; background: #ecfdf5; color: #10b981; transition: 0.2s;">🟢 EASY LEVEL</button>
+                    <button type="button" class="tab-btn" data-tab="Medium" onclick="switchDifficultyTab('Medium', this)" style="flex: 1; padding: 1rem; border-radius: 12px; font-weight: 800; border: 2px solid transparent; background: #fef3c7; color: #d97706; opacity: 0.6; transition: 0.2s;">🟡 MEDIUM LEVEL</button>
+                    <button type="button" class="tab-btn" data-tab="Difficult" onclick="switchDifficultyTab('Difficult', this)" style="flex: 1; padding: 1rem; border-radius: 12px; font-weight: 800; border: 2px solid transparent; background: #fee2e2; color: #ef4444; opacity: 0.6; transition: 0.2s;">🔴 HARD LEVEL</button>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; background: #f8fafc; padding: 1rem 1.5rem; border-radius: 12px; border: 1px solid var(--border);">
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <h3 id="currentTabTitle" style="font-size: 1.25rem; font-weight: 900; letter-spacing: -0.02em; color: var(--text-dark); margin: 0;">🟢 EASY LEVEL QUESTIONS</h3>
                     </div>
-                    <div class="badge-premium">
-                        ACTIVE: <span id="qCountDisplay">0</span> ITEMS
+                    <div class="badge-premium" style="font-size: 0.85rem; padding: 6px 12px; background: white; border: 1px solid var(--border);">
+                        ACTIVE: <span id="qCountDisplay">0</span> ITEMS | USED: <span id="usedMarks">0</span> / <span id="markCounterCap">0</span>
                     </div>
                 </div>
 
-                <div id="questions-container" style="display: grid; gap: 2.2rem;">
+                <div id="questions-container" style="display: grid; gap: 1.5rem;">
                     <!-- Dynamic Questions Here -->
                 </div>
 
-                <div style="text-align: center; margin-top: 3.5rem;">
+                <div style="text-align: center; margin-top: 2.5rem;">
                     <button type="button" onclick="addNewQuestionAtEnd()"
-                        style="width: 100%; padding: 2rem; border-radius: 20px; border: 2px dashed #e2e8f0; background: #f8fafc; color: #64748b; font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 12px;">
-                        <i class="fa-solid fa-plus-circle" style="font-size: 1.4rem; color: var(--primary);"></i> 
+                        style="width: 100%; padding: 1.5rem; border-radius: 16px; border: 2px dashed #e2e8f0; background: #f8fafc; color: #64748b; font-weight: 800; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fa-solid fa-plus-circle" style="font-size: 1.25rem; color: var(--primary);"></i> 
                         Blueprint New Question Module
                     </button>
                 </div>
             </div>
 
-            <div style="margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end;">
+            <div style="margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end;">
                 <button type="submit" class="btn-premium">
                     Deploy Quiz Infrastructure <i class="fa-solid fa-rocket"></i>
                 </button>
@@ -102,114 +130,163 @@
     </div>
 </div>
 
-
-
 <script>
     let questionCount = 0;
-    let totalMarksLimit = parseInt(document.getElementById("totalMarksInput").value) || 0;
+    let currentTab = "Easy";
 
-    document.getElementById("totalMarksInput").addEventListener("input", function () {
-        totalMarksLimit = parseInt(this.value) || 0;
+    function getSuffix(diff) {
+        return diff === 'Difficult' ? 'hard' : diff.toLowerCase();
+    }
+
+    function switchDifficultyTab(diff, btnEl) {
+        currentTab = diff;
+        
+        document.querySelectorAll('.difficulty-tabs .tab-btn').forEach(btn => {
+            btn.style.opacity = '0.6';
+            btn.style.border = '2px solid transparent';
+            btn.classList.remove('active');
+        });
+        
+        if(btnEl) {
+            btnEl.style.opacity = '1';
+            btnEl.style.border = '2px solid currentColor';
+            btnEl.classList.add('active');
+        }
+
+        let prefix = diff === "Easy" ? "🟢 EASY" : (diff === "Medium" ? "🟡 MEDIUM" : "🔴 HARD");
+        document.getElementById("currentTabTitle").innerText = `${prefix} LEVEL QUESTIONS`;
+
+        let blocks = document.querySelectorAll(".question-block");
+        blocks.forEach(block => {
+            if(block.dataset.diff === currentTab) {
+                block.style.display = "block";
+            } else {
+                block.style.display = "none";
+            }
+        });
+
         updateMarkCounter();
+    }
+
+    function syncLabels() {
+        document.getElementById("lbl_easy").innerText = document.getElementById("marks_easy").value || "0";
+        document.getElementById("lbl_med").innerText = document.getElementById("marks_medium").value || "0";
+        document.getElementById("lbl_hard").innerText = document.getElementById("marks_hard").value || "0";
+    }
+
+    ["marks_easy", "marks_medium", "marks_hard"].forEach(id => {
+        const el = document.getElementById(id);
+        if(el) {
+            el.addEventListener("input", () => {
+                syncLabels();
+                updateMarkCounter();
+            });
+        }
     });
 
     function getCurrentMarks() {
         let total = 0;
-        document.querySelectorAll(".marks-input").forEach(input => {
+        document.querySelectorAll(`.question-block[data-diff="${currentTab}"] .marks-input`).forEach(input => {
             total += parseInt(input.value) || 0;
         });
         return total;
     }
 
     function updateMarkCounter() {
-        // Silent validation or hidden updates if UI element is removed
-        const usedMarks = document.getElementById("usedMarks");
-        if (usedMarks) {
-            usedMarks.innerText = getCurrentMarks();
+        let count = document.querySelectorAll(`.question-block[data-diff="${currentTab}"]`).length;
+        document.getElementById("qCountDisplay").innerText = count;
+
+        const used = getCurrentMarks();
+        const capInput = document.getElementById(`marks_${getSuffix(currentTab)}`);
+        const limit = capInput ? (parseInt(capInput.value) || 0) : 0;
+
+        document.getElementById("usedMarks").innerText = used;
+        document.getElementById("markCounterCap").innerText = limit;
+
+        const badge = document.querySelector(".badge-premium");
+        if (used !== limit) {
+            badge.style.borderColor = "#ef4444";
+            badge.style.color = "#ef4444";
+        } else {
+            badge.style.borderColor = "var(--border)";
+            badge.style.color = "var(--text-dark)";
         }
-        
-        // Update marks styling
-        document.querySelectorAll(".marks-input").forEach(input => {
-            if (getCurrentMarks() > totalMarksLimit) {
-                input.parentElement.style.color = 'var(--danger)';
-            } else {
-                input.parentElement.style.color = '';
-            }
-        });
     }
 
     function createQuestionHTML(index) {
         return `
-    <div class="question-block question-card-v2 slide-up" id="q${index}">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border);">
-            <div style="display: flex; align-items: center; gap: 1.2rem;">
-                <div class="q-index-circle" style="width: 38px; height: 38px; background: var(--gradient-premium); color: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; box-shadow: 0 6px 15px var(--primary-glow);">
-                    ${index}
-                </div>
-                <h4 style="font-size: 1.25rem; font-weight: 900; color: var(--text-dark); margin: 0; letter-spacing: -0.02em;">Question Module #${index}</h4>
+<div class="question-block question-card-v3 slide-up" id="q${index}" data-diff="${currentTab}">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="q-index-circle" style="width: 32px; height: 32px; background: var(--gradient-premium); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem;">
+                ${index}
             </div>
-            
-            <div style="display: flex; gap: 10px;">
-                <button type="button" class="control-btn-remove" onclick="removeQuestion(${index})" style="width: 38px; height: 38px; border-radius: 12px; background: #fee2e2; color: #ef4444; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" title="Decommission Item">
-                    <i class="fa-solid fa-trash-can" style="font-size: 1rem;"></i>
-                </button>
-                <button type="button" class="control-btn-add" onclick="addQuestionAfter(${index})" style="width: 38px; height: 38px; border-radius: 12px; background: #ecfdf5; color: #10b981; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" title="Inject Module Below">
-                    <i class="fa-solid fa-plus" style="font-size: 1rem;"></i>
-                </button>
-            </div>
+            <h4 style="font-size: 1.1rem; font-weight: 900; color: var(--text-dark); margin: 0; letter-spacing: -0.02em;">Module #${index}</h4>
+        </div>
+        
+        <div style="display: flex; gap: 8px;">
+            <button type="button" class="control-btn-remove" onclick="removeQuestion(${index})" style="width: 32px; height: 32px; border-radius: 10px; background: #fee2e2; color: #ef4444; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" title="Decommission">
+                <i class="fa-solid fa-trash-can" style="font-size: 0.85rem;"></i>
+            </button>
+            <button type="button" class="control-btn-add" onclick="addQuestionAfter(${index})" style="width: 32px; height: 32px; border-radius: 10px; background: #ecfdf5; color: #10b981; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" title="Inject Below">
+                <i class="fa-solid fa-plus" style="font-size: 0.85rem;"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="vertical-stack">
+        <!-- Question Stem -->
+        <div class="stem-area">
+            <label class="premium-label" style="color: var(--primary);">Question Assessment Stem</label>
+            <textarea name="question_${index}" class="premium-input" placeholder="Enter question..." style="height: 120px; resize: none;" required></textarea>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 1.8rem;">
-            <!-- Question Stem -->
-            <div style="background: #f8fafc; border-radius: 20px; padding: 1.5rem; border: 1px solid var(--border); transition: all 0.3s ease;">
-                <label class="premium-label" style="font-size: 0.75rem; color: var(--primary);">Intelligence Stem</label>
-                <textarea name="question_${index}" class="premium-input" placeholder="Type your professional question here..." style="height: 100px; background: white; border: 1px solid #e2e8f0;" required></textarea>
-            </div>
-
-            <!-- Options Configuration -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
-                <div style="background: white; border-radius: 18px; padding: 1.2rem; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <label class="premium-label" style="font-size: 0.7rem;">Option Alpha</label>
-                    <input type="text" name="a_${index}" class="premium-input" placeholder="Choice A" style="padding: 0.9rem 1.2rem; font-size: 0.95rem; background: #fcfdfe;" required>
+        <!-- Options Area -->
+        <div class="options-area">
+            <div class="options-grid-compact">
+                <div class="form-group">
+                    <label class="premium-label">Option A</label>
+                    <input type="text" name="a_${index}" class="premium-input" placeholder="Choice A" required>
                 </div>
-                <div style="background: white; border-radius: 18px; padding: 1.2rem; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <label class="premium-label" style="font-size: 0.7rem;">Option Bravo</label>
-                    <input type="text" name="b_${index}" class="premium-input" placeholder="Choice B" style="padding: 0.9rem 1.2rem; font-size: 0.95rem; background: #fcfdfe;" required>
+                <div class="form-group">
+                    <label class="premium-label">Option B</label>
+                    <input type="text" name="b_${index}" class="premium-input" placeholder="Choice B" required>
                 </div>
-                <div style="background: white; border-radius: 18px; padding: 1.2rem; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <label class="premium-label" style="font-size: 0.7rem;">Option Charlie</label>
-                    <input type="text" name="c_${index}" class="premium-input" placeholder="Choice C" style="padding: 0.9rem 1.2rem; font-size: 0.95rem; background: #fcfdfe;" required>
+                <div class="form-group">
+                    <label class="premium-label">Option C</label>
+                    <input type="text" name="c_${index}" class="premium-input" placeholder="Choice C" required>
                 </div>
-                <div style="background: white; border-radius: 18px; padding: 1.2rem; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <label class="premium-label" style="font-size: 0.7rem;">Option Delta</label>
-                    <input type="text" name="d_${index}" class="premium-input" placeholder="Choice D" style="padding: 0.9rem 1.2rem; font-size: 0.95rem; background: #fcfdfe;" required>
+                <div class="form-group">
+                    <label class="premium-label">Option D</label>
+                    <input type="text" name="d_${index}" class="premium-input" placeholder="Choice D" required>
                 </div>
             </div>
 
-            <!-- Metadata Logic -->
-            <div style="display: flex; gap: 1.5rem; align-items: center; background: #f1f5f9; padding: 1.2rem 1.8rem; border-radius: 20px; border: 1px solid #e2e8f0;">
-                <div style="flex: 2;">
-                    <label class="premium-label" style="font-size: 0.7rem; color: var(--text-dark);">Correct Answer</label>
-                    <select name="correct_${index}" class="premium-input" style="padding: 0.8rem 1.2rem; font-size: 0.95rem; background: white; border-color: #cbd5e1; outline: none; appearance: none; cursor: pointer;">
+            <div class="metadata-row-compact" style="margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label class="premium-label">Correct Verdict</label>
+                    <select name="correct_${index}" class="premium-input">
                         <option value="A">Choice A</option>
                         <option value="B">Choice B</option>
                         <option value="C">Choice C</option>
                         <option value="D">Choice D</option>
                     </select>
                 </div>
-                <div style="flex: 1;">
-                    <label class="premium-label" style="font-size: 0.7rem; color: var(--text-dark);">Point</label>
-                    <input type="number" class="marks-input premium-input" name="marks_${index}" placeholder="1" style="padding: 0.8rem 1.2rem; font-size: 0.95rem; background: white; font-weight: 900; color: var(--primary); border-color: #cbd5e1;" required value="1">
+                <!-- Difficulty Field removed from UI but kept in form -->
+                <input type="hidden" name="difficulty_${index}" value="${currentTab}">
+                <div>
+                    <label class="premium-label">Weighting Point</label>
+                    <input type="number" class="marks-input premium-input" name="marks_${index}" value="1" required>
                 </div>
             </div>
         </div>
     </div>
-    `;
+</div>
+`;
     }
 
     function updateQuestionCount() {
-        questionCount = document.querySelectorAll(".question-block").length;
-        document.getElementById("qCountDisplay").innerText = questionCount;
+        // Handled directly inside updateMarkCounter per tab
     }
 
     function renumber() {
@@ -219,7 +296,7 @@
         blocks.forEach((block, i) => {
             let n = i + 1;
             block.id = `q${n}`;
-            block.querySelector("h4").innerText = `Question Module #${n}`;
+            block.querySelector("h4").innerText = `Module #${n}`;
             block.querySelector(".q-index-circle").innerText = n;
             
             block.querySelector(".control-btn-remove").setAttribute("onclick", `removeQuestion(${n})`);
@@ -233,6 +310,7 @@
             block.querySelector("[name^='d_']").name = `d_${n}`;
             block.querySelector("[name^='marks_']").name = `marks_${n}`;
             block.querySelector("[name^='correct_']").name = `correct_${n}`;
+            block.querySelector("[name^='difficulty_']").name = `difficulty_${n}`;
         });
     }
 
@@ -241,6 +319,7 @@
         document.getElementById(`q${index}`).insertAdjacentHTML("afterend", html);
         renumber();
         attachMarksListener();
+        updateMarkCounter();
     }
 
     function addNewQuestionAtEnd() {
@@ -249,6 +328,7 @@
         document.getElementById("questions-container").insertAdjacentHTML("beforeend", html);
         renumber();
         attachMarksListener();
+        updateMarkCounter();
     }
 
     function removeQuestion(index) {
@@ -256,9 +336,16 @@
             alert("You must have at least one question!");
             return;
         }
-        document.getElementById(`q${index}`).remove();
-        renumber();
-        updateMarkCounter();
+        let qBlock = document.getElementById(`q${index}`);
+        if (qBlock) {
+            qBlock.style.transform = "translateX(30px)";
+            qBlock.style.opacity = "0";
+            setTimeout(() => {
+                qBlock.remove();
+                renumber();
+                updateMarkCounter();
+            }, 200);
+        }
     }
 
     function attachMarksListener() {
@@ -273,17 +360,33 @@
     }
 
     window.addEventListener("load", function () {
+        syncLabels();
+        updateMarkCounter();
         const container = document.getElementById("questions-container");
         if(container && container.children.length === 0) {
-            addNewQuestionAtEnd();
+            addNewQuestionAtEnd(); // Adds one for Easy
         }
     });
 
     document.getElementById("createQuizForm").addEventListener("submit", function (e) {
-        let total = getCurrentMarks();
-        if (total !== totalMarksLimit) {
+        let valid = true;
+        let msgs = [];
+        
+        let tE = getMarksForDiff("Easy");
+        let lE = parseInt(document.getElementById("marks_easy").value) || 0;
+        if(tE !== lE) { valid = false; msgs.push(`Easy: used ${tE}, cap ${lE}`); }
+
+        let tM = getMarksForDiff("Medium");
+        let lM = parseInt(document.getElementById("marks_medium").value) || 0;
+        if(tM !== lM) { valid = false; msgs.push(`Medium: used ${tM}, cap ${lM}`); }
+
+        let tH = getMarksForDiff("Difficult");
+        let lH = parseInt(document.getElementById("marks_hard").value) || 0;
+        if(tH !== lH) { valid = false; msgs.push(`Hard: used ${tH}, cap ${lH}`); }
+
+        if (!valid) {
             e.preventDefault();
-            alert(`The sum of all question marks (${total}) must exactly equal the Quiz Total Marks Cap (${totalMarksLimit}).`);
+            alert("MARK CAP MISMATCH ERROR!\nYou must exactly match the limits for each specific tab:\n\n" + msgs.join("\n"));
         }
     });
 </script>

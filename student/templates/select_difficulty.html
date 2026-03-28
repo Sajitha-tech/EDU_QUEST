@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Select Difficulty | EduQuest{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/student.css' %}">
+<style>
+    .difficulty-selection-container {
+        max-width: 900px;
+        margin: 120px auto 80px;
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    .difficulty-title {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: var(--navy);
+        margin-bottom: 1rem;
+        letter-spacing: -0.0subtitle;
+    }
+
+    .difficulty-subtitle {
+        font-size: 1.15rem;
+        color: var(--text-muted);
+        margin-bottom: 4rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .difficulty-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .diff-card {
+        background: white;
+        border: 2px solid var(--border);
+        border-bottom-width: 6px;
+        border-radius: var(--radius-lg);
+        padding: 1.8rem 1.2rem;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .diff-card:active {
+        transform: translateY(4px);
+        border-bottom-width: 2px;
+    }
+
+    /* Easy Card */
+    .diff-card.easy {
+        border-color: #22c55e;
+        border-bottom-color: #16a34a;
+    }
+    .diff-card.easy:hover {
+        background: #f0fdf4;
+        transform: translateY(-4px);
+    }
+    .diff-card.easy .icon-wrapper {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+    /* Medium Card */
+    .diff-card.medium {
+        border-color: #eab308;
+        border-bottom-color: #ca8a04;
+    }
+    .diff-card.medium:hover {
+        background: #fefce8;
+        transform: translateY(-4px);
+    }
+    .diff-card.medium .icon-wrapper {
+        background: #fef08a;
+        color: #ca8a04;
+    }
+
+    /* Difficult Card */
+    .diff-card.hard {
+        border-color: #ef4444;
+        border-bottom-color: #dc2626;
+    }
+    .diff-card.hard:hover {
+        background: #fef2f2;
+        transform: translateY(-4px);
+    }
+    .diff-card.hard .icon-wrapper {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    .icon-wrapper {
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .diff-name {
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .diff-desc {
+        font-size: 0.85rem;
+        color: var(--text-slate);
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="difficulty-selection-container fade-in">
+    <div style="display: inline-block; background: #eef2ff; color: var(--primary); padding: 8px 16px; border-radius: 20px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+        Module Configuration
+    </div>
+    <h1 class="difficulty-title">Select Your Path</h1>
+    <p class="difficulty-subtitle">Choose the difficulty tier for <strong>{{ quiz.title }}</strong> to calibrate the intelligence module.</p>
+    
+    <div class="difficulty-cards">
+        
+        <!-- Easy -->
+        <a href="{% url 'take_quiz' quiz.id %}?difficulty=Easy" class="diff-card easy">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3 class="diff-name">Easy</h3>
+            <p class="diff-desc">Basic concepts, simple questions</p>
+        </a>
+
+        <!-- Medium -->
+        <a href="{% url 'take_quiz' quiz.id %}?difficulty=Medium" class="diff-card medium">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-fire"></i>
+            </div>
+            <h3 class="diff-name">Medium</h3>
+            <p class="diff-desc">Intermediate knowledge, moderate challenge</p>
+        </a>
+
+        <!-- Difficult -->
+        <a href="{% url 'take_quiz' quiz.id %}?difficulty=Difficult" class="diff-card hard">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3 class="diff-name">Difficult</h3>
+            <p class="diff-desc">Advanced concepts, complex scenarios</p>
+        </a>
+
+    </div>
+</div>
+{% endblock %}
