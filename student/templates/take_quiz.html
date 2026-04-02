@@ -318,9 +318,11 @@
         const selected = input.value;
         const box = label.querySelector('.option-box');
         
-        // Disable other options to prevent multiple clicks
-        const currentOptions = steps[currentStep - 1].querySelectorAll('.option-radio-hidden');
-        currentOptions.forEach(opt => opt.disabled = true);
+        // Prevent multiple clicks for the current question
+        const currentOptionsContainer = steps[currentStep - 1].querySelector('.option-grid');
+        if (currentOptionsContainer) {
+            currentOptionsContainer.style.pointerEvents = 'none';
+        }
 
         if (selected === correct) {
             box.classList.add('correct-choice');

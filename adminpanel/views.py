@@ -199,4 +199,54 @@ def delete_question(request, question_id):
     question = get_object_or_404(Question, id=question_id)
     quiz_id = question.quiz.id
     question.delete()
-    return redirect("edit_quiz", quiz_id)
+    return redirect("edit_quiz", quiz_id)
+
+@login_required
+def student_detail(request, student_id):
+    student = get_object_or_404(User, id=student_id, role='student')
+    attempts = Attempt.objects.filter(student=student).select_related('quiz').order_by('-completed_at')
+    feedbacks = Feedback.objects.filter(student=student).select_related('quiz').order_by('-created_at')
+    
+    # Calculate performance metrics
+    total_quizzes = attempts.count()
+    if total_quizzes > 0:
+        avg_score = attempts.aggregate(Avg('score'))['score__avg'] or 0
+        max_score = attempts.aggregate(Max('score'))['score__max'] or 0
+    else:
+        avg_score = 0
+        max_score = 0
+    
+    return render(request, "student_detail.html", {
+        "student": student,
+        "attempts": attempts,
+        "feedbacks": feedbacks,
+        "total_quizzes": total_quizzes,
+        "avg_score": avg_score,
+        "max_score": max_score,
+    })
+
+
+@login_required
+def quiz_detail(request, quiz_id):
+    quiz = get_object_or_404(Quiz, id=quiz_id)
+    attempts = Attempt.objects.filter(quiz=quiz).select_related('student').order_by('-completed_at')
+    
+    # Calculate performance metrics for this specific quiz
+    total_participants = attempts.values('student').distinct().count()
+    total_attempts = attempts.count()
+    if total_attempts > 0:
+        avg_score = attempts.aggregate(Avg('score'))['score__avg'] or 0
+        max_score = attempts.aggregate(Max('score'))['score__max'] or 0
+    else:
+        avg_score = 0
+        max_score = 0
+        
+    return render(request, "quiz_detail.html", {
+        "quiz": quiz,
+        "attempts": attempts,
+        "total_participants": total_participants,
+        "total_attempts": total_attempts,
+        "avg_score": avg_score,
+        "max_score": max_score,
+    })
+

@@ -1,0 +1,191 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block admin_content %}
+<div class="fade-in">
+    <!-- Breadcrumbs / Back Link -->
+    <div style="margin-bottom: 32px; display: flex; align-items: center; gap: 12px;">
+        <a href="{% url 'dashboard' %}" style="text-decoration: none; color: var(--text-muted); display: flex; align-items: center; gap: 8px; font-weight: 600; transition: color 0.2s;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+        <span style="color: #cbd5e1;">/</span>
+        <span style="color: var(--text-dark); font-weight: 700;">Module Details</span>
+    </div>
+
+    <!-- Module Header Card -->
+    <div class="welcome-card-premium" style="margin-bottom: 40px; padding: 40px; min-height: auto;">
+        <div style="display: flex; align-items: center; gap: 32px; position: relative; z-index: 2;">
+            <div style="width: 100px; height: 100px; border-radius: 24px; background: white; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 3rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                <i class="fa-solid fa-cubes-stacked"></i>
+            </div>
+            <div>
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 8px;">
+                    <h1 style="color: var(--navy); margin: 0; font-size: 2.2rem; font-weight: 800;">{{ quiz.title }}</h1>
+                    <span class="badge" style="background: rgba(124, 58, 237, 0.1); color: var(--primary); padding: 6px 14px; border-radius: 8px; font-weight: 700; font-size: 0.8rem;">
+                        {{ quiz.category|upper }}
+                    </span>
+                </div>
+                <p style="color: #64748b; font-size: 1.1rem; margin: 0; font-weight: 500;">
+                    <i class="fa-solid fa-file-circle-question" style="margin-right: 8px;"></i> {{ quiz.number_of_questions }} Questions • Created on {{ quiz.created_at|date:"M d, Y" }}
+                </p>
+            </div>
+        </div>
+        <i class="fa-solid fa-gears" style="position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-size: 12rem; color: rgba(0,0,0,0.03); z-index: 1;"></i>
+    </div>
+
+    <!-- Configuration Details -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px;">
+        <!-- Easy Config -->
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 24px; border-radius: 24px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #22c55e; color: white; display: flex; align-items: center; justify-content: center; font-size: 1rem;">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h3 style="margin: 0; color: #166534; font-weight: 800; font-size: 1.1rem;">Easy Level</h3>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="font-size: 0.75rem; color: #166534; font-weight: 700; text-transform: uppercase;">Marks</div>
+                    <div style="font-size: 1.5rem; font-weight: 900; color: #14532d;">{{ quiz.marks_easy }}</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.75rem; color: #166534; font-weight: 700; text-transform: uppercase;">Duration</div>
+                    <div style="font-size: 1.5rem; font-weight: 900; color: #14532d;">{{ quiz.duration_easy }}m</div>
+                </div>
+            </div>
+        </div>
+        <!-- Medium Config -->
+        <div style="background: #fffbeb; border: 1px solid #fef3c7; padding: 24px; border-radius: 24px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #f59e0b; color: white; display: flex; align-items: center; justify-content: center; font-size: 1rem;">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 style="margin: 0; color: #92400e; font-weight: 800; font-size: 1.1rem;">Medium Level</h3>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="font-size: 0.75rem; color: #92400e; font-weight: 700; text-transform: uppercase;">Marks</div>
+                    <div style="font-size: 1.5rem; font-weight: 900; color: #78350f;">{{ quiz.marks_medium }}</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.75rem; color: #92400e; font-weight: 700; text-transform: uppercase;">Duration</div>
+                    <div style="font-size: 1.5rem; font-weight: 900; color: #78350f;">{{ quiz.duration_medium }}m</div>
+                </div>
+            </div>
+        </div>
+        <!-- Hard Config -->
+        <div style="background: #fef2f2; border: 1px solid #fee2e2; padding: 24px; border-radius: 24px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #dc2626; color: white; display: flex; align-items: center; justify-content: center; font-size: 1rem;">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <h3 style="margin: 0; color: #991b1b; font-weight: 800; font-size: 1.1rem;">Hard Level</h3>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="font-size: 0.75rem; color: #991b1b; font-weight: 700; text-transform: uppercase;">Marks</div>
+                    <div style="font-size: 1.5rem; font-weight: 900; color: #7f1d1d;">{{ quiz.marks_hard }}</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.75rem; color: #991b1b; font-weight: 700; text-transform: uppercase;">Duration</div>
+                    <div style="font-size: 1.5rem; font-weight: 900; color: #7f1d1d;">{{ quiz.duration_hard }}m</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Metrics Row -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 40px;">
+        <div class="stat-card" style="background: white; padding: 24px; border-radius: 24px; border: 2px solid var(--border); display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: #eef2ff; display: flex; align-items: center; justify-content: center; color: #6366f1; font-size: 1.2rem;">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+                <div style="font-size: 1.5rem; font-weight: 800; color: var(--navy);">{{ total_participants }}</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Participants</div>
+            </div>
+        </div>
+        <div class="stat-card" style="background: white; padding: 24px; border-radius: 24px; border: 2px solid var(--border); display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: #f0fdf4; display: flex; align-items: center; justify-content: center; color: #22c55e; font-size: 1.2rem;">
+                <i class="fa-solid fa-rotate-right"></i>
+            </div>
+            <div>
+                <div style="font-size: 1.5rem; font-weight: 800; color: var(--navy);">{{ total_attempts }}</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Total Tries</div>
+            </div>
+        </div>
+        <div class="stat-card" style="background: white; padding: 24px; border-radius: 24px; border: 2px solid var(--border); display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: #fff1f2; display: flex; align-items: center; justify-content: center; color: #f43f5e; font-size: 1.2rem;">
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <div>
+                <div style="font-size: 1.5rem; font-weight: 800; color: var(--navy);">{{ avg_score|floatformat:1 }}</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Avg Accuracy</div>
+            </div>
+        </div>
+        <div class="stat-card" style="background: white; padding: 24px; border-radius: 24px; border: 2px solid var(--border); display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: #fffbeb; display: flex; align-items: center; justify-content: center; color: #f59e0b; font-size: 1.2rem;">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+                <div style="font-size: 1.5rem; font-weight: 800; color: var(--navy);">{{ max_score }}</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">High Score</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student List Section -->
+    <div style="background: white; border-radius: 24px; border: 2px solid var(--border); padding: 32px;">
+        <h3 style="margin-top: 0; margin-bottom: 24px; color: var(--navy); font-weight: 800; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-list-check" style="color: var(--primary);"></i> Student Performance Breakdown
+        </h3>
+        
+        <div class="premium-table-wrapper">
+            <table class="premium-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Score Obtained</th>
+                        <th>Difficulty Chosen</th>
+                        <th>Time Taken</th>
+                        <th>Completion Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'student_detail' attempt.student.id %}" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                                <div style="width: 32px; height: 32px; border-radius: 8px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 1rem; font-weight: 800;">
+                                    {{ attempt.student.username|slice:":1"|upper }}
+                                </div>
+                                <span style="font-weight: 700;">{{ attempt.student.get_full_name|default:attempt.student.username }}</span>
+                            </a>
+                        </td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-weight: 800; color: var(--text-dark); font-size: 1.1rem;">{{ attempt.score }}</span>
+                                <span style="color: var(--text-muted); font-size: 0.85rem;">/ {{ attempt.total_marks }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            {% if attempt.difficulty_level == 'Easy' %}
+                                <span style="background: #f0fdf4; color: #16a34a; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.75rem;">EASY</span>
+                            {% elif attempt.difficulty_level == 'Medium' %}
+                                <span style="background: #fffbeb; color: #d97706; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.75rem;">MEDIUM</span>
+                            {% else %}
+                                <span style="background: #fef2f2; color: #dc2626; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.75rem;">HARD</span>
+                            {% endif %}
+                        </td>
+                        <td style="font-weight: 600; color: var(--text-dark);">{{ attempt.time_spent|default:"--" }}</td>
+                        <td style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">{{ attempt.completed_at|date:"M d, Y | H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" style="text-align: center; padding: 4rem; color: var(--text-muted);">No attempts recorded for this module yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

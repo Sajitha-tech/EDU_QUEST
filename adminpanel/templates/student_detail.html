@@ -1,0 +1,194 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block admin_content %}
+<div class="fade-in">
+    <!-- Breadcrumbs / Back Link -->
+    <div style="margin-bottom: 32px; display: flex; align-items: center; gap: 12px;">
+        <a href="{% url 'dashboard' %}" style="text-decoration: none; color: var(--text-muted); display: flex; align-items: center; gap: 8px; font-weight: 600; transition: color 0.2s;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+        <span style="color: #cbd5e1;">/</span>
+        <span style="color: var(--text-dark); font-weight: 700;">Student Profile</span>
+    </div>
+
+    <!-- Student Profile Header Card -->
+    <div class="welcome-card-premium" style="margin-bottom: 40px; padding: 40px; min-height: auto;">
+        <div style="display: flex; align-items: center; gap: 32px; position: relative; z-index: 2;">
+            <div style="width: 100px; height: 100px; border-radius: 24px; background: white; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 3rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div>
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 8px;">
+                    <h1 style="color: var(--navy); margin: 0; font-size: 2.2rem; font-weight: 800;">{{ student.get_full_name|default:student.username }}</h1>
+                    <span class="badge" style="background: rgba(124, 58, 237, 0.1); color: var(--primary); padding: 6px 14px; border-radius: 8px; font-weight: 700; font-size: 0.8rem;">
+                        STUDENT ID: {{ student.student_id|default:"N/A" }}
+                    </span>
+                </div>
+                <p style="color: #64748b; font-size: 1.1rem; margin: 0; font-weight: 500;">
+                    <i class="fa-solid fa-graduation-cap" style="margin-right: 8px;"></i> {{ student.course|default:"Course Not Specified" }} • {{ student.department|default:"No Department" }}
+                </p>
+            </div>
+        </div>
+        <i class="fa-solid fa-id-card-clip" style="position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-size: 12rem; color: rgba(0,0,0,0.03); z-index: 1;"></i>
+    </div>
+
+    <!-- Quick Metrics Row -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px;">
+        <div class="stat-card" style="background: white; padding: 24px; border-radius: 24px; border: 2px solid var(--border); display: flex; align-items: center; gap: 20px;">
+            <div style="width: 56px; height: 56px; border-radius: 16px; background: #eef2ff; display: flex; align-items: center; justify-content: center; color: #6366f1; font-size: 1.5rem;">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--navy);">{{ total_quizzes }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Total Quizzes Taken</div>
+            </div>
+        </div>
+        <div class="stat-card" style="background: white; padding: 24px; border-radius: 24px; border: 2px solid var(--border); display: flex; align-items: center; gap: 20px;">
+            <div style="width: 56px; height: 56px; border-radius: 16px; background: #f0fdf4; display: flex; align-items: center; justify-content: center; color: #22c55e; font-size: 1.5rem;">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--navy);">{{ avg_score|floatformat:1 }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Average Accuracy</div>
+            </div>
+        </div>
+        <div class="stat-card" style="background: white; padding: 24px; border-radius: 24px; border: 2px solid var(--border); display: flex; align-items: center; gap: 20px;">
+            <div style="width: 56px; height: 56px; border-radius: 16px; background: #fffbeb; display: flex; align-items: center; justify-content: center; color: #f59e0b; font-size: 1.5rem;">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--navy);">{{ max_score }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Highest Score Achieved</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Information & History -->
+    <div style="display: grid; grid-template-columns: 350px 1fr; gap: 32px;">
+        <!-- Left: Profile Details -->
+        <aside>
+            <div style="background: white; border-radius: 24px; border: 2px solid var(--border); padding: 32px; position: sticky; top: 120px;">
+                <h3 style="margin-top: 0; margin-bottom: 24px; color: var(--navy); font-weight: 800; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> Academic Details
+                </h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="info-group">
+                        <label style="display: block; font-size: 0.75rem; color: #94a3b8; font-weight: 800; text-transform: uppercase; margin-bottom: 6px;">Institution</label>
+                        <div style="font-weight: 600; color: var(--text-dark);">{{ student.institution_name|default:"Not Specified" }}</div>
+                    </div>
+                    <div class="info-group">
+                        <label style="display: block; font-size: 0.75rem; color: #94a3b8; font-weight: 800; text-transform: uppercase; margin-bottom: 6px;">Contact Email</label>
+                        <div style="font-weight: 600; color: var(--text-dark);">{{ student.email }}</div>
+                    </div>
+                    <div class="info-group">
+                        <label style="display: block; font-size: 0.75rem; color: #94a3b8; font-weight: 800; text-transform: uppercase; margin-bottom: 6px;">Phone Number</label>
+                        <div style="font-weight: 600; color: var(--text-dark);">{{ student.phone|default:"Not Provided" }}</div>
+                    </div>
+                    <div class="info-group">
+                        <label style="display: block; font-size: 0.75rem; color: #94a3b8; font-weight: 800; text-transform: uppercase; margin-bottom: 6px;">Gender & DOB</label>
+                        <div style="font-weight: 600; color: var(--text-dark);">{{ student.gender }} • {{ student.date_of_birth|date:"M d, Y"|default:"Unknown" }}</div>
+                    </div>
+                    <div class="info-group">
+                        <label style="display: block; font-size: 0.75rem; color: #94a3b8; font-weight: 800; text-transform: uppercase; margin-bottom: 6px;">Mailing Address</label>
+                        <div style="font-weight: 500; color: var(--text-dark); line-height: 1.5;">{{ student.address|default:"No address recorded" }}</div>
+                    </div>
+                    <div class="info-group">
+                        <label style="display: block; font-size: 0.75rem; color: #94a3b8; font-weight: 800; text-transform: uppercase; margin-bottom: 6px;">Platform Member Since</label>
+                        <div style="font-weight: 600; color: var(--secondary);">{{ student.date_joined|date:"M d, Y" }}</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right: Activity History -->
+        <div style="display: flex; flex-direction: column; gap: 32px;">
+            <!-- Quiz Attempts -->
+            <div style="background: white; border-radius: 24px; border: 2px solid var(--border); padding: 32px;">
+                <h3 style="margin-top: 0; margin-bottom: 24px; color: var(--navy); font-weight: 800; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-history" style="color: #6366f1;"></i> Comprehensive Quiz History
+                </h3>
+                
+                <div class="premium-table-wrapper">
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>Module Title</th>
+                                <th>Difficulty</th>
+                                <th>Result</th>
+                                <th>Completion Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for attempt in attempts %}
+                            <tr>
+                                <td style="font-weight: 700; color: var(--navy);">
+                                    <a href="{% url 'quiz_detail' attempt.quiz.id %}" style="text-decoration: none; color: inherit; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                                        {{ attempt.quiz.title }}
+                                    </a>
+                                </td>
+                                <td>
+                                    {% if attempt.difficulty_level == 'Easy' %}
+                                        <span class="badge-success" style="background: #f0fdf4; color: #16a34a; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.75rem;">EASY</span>
+                                    {% elif attempt.difficulty_level == 'Medium' %}
+                                        <span class="badge-warning" style="background: #fffbeb; color: #d97706; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.75rem;">MEDIUM</span>
+                                    {% else %}
+                                        <span class="badge-danger" style="background: #fef2f2; color: #dc2626; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.75rem;">HARD</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <div style="flex: 1; min-width: 100px; height: 8px; background: #f1f5f9; border-radius: 4px; overflow: hidden;">
+                                            <div style="width: calc({{ attempt.score }} / {{ attempt.total_marks }} * 100%); height: 100%; background: var(--primary);"></div>
+                                        </div>
+                                        <span style="font-weight: 800; color: var(--text-dark);">{{ attempt.score }}/{{ attempt.total_marks }}</span>
+                                    </div>
+                                </td>
+                                <td style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">{{ attempt.completed_at|date:"M d, Y | H:i" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="4" style="text-align: center; padding: 3rem; color: var(--text-muted);">No quiz attempts found.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Student Feedback -->
+            <div style="background: white; border-radius: 24px; border: 2px solid var(--border); padding: 32px;">
+                <h3 style="margin-top: 0; margin-bottom: 24px; color: var(--navy); font-weight: 800; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-comments" style="color: var(--accent-yellow);"></i> Student Feedback & Ratings
+                </h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    {% for fb in feedbacks %}
+                    <div style="padding: 20px; border-radius: 18px; background: #f8fafc; border: 1px solid var(--border);">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                            <div>
+                                <div style="font-weight: 800; color: var(--navy); font-size: 1.05rem;">
+                                    <a href="{% url 'quiz_detail' fb.quiz.id %}" style="text-decoration: none; color: inherit; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                                        {{ fb.quiz.title }}
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">{{ fb.created_at|date:"M d, Y" }}</div>
+                            </div>
+                            <div style="background: white; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); color: var(--accent-yellow); font-weight: 800;">
+                                {{ fb.rating }} <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p style="margin: 0; color: var(--text-dark); line-height: 1.6; font-style: italic;">
+                            "{{ fb.comment|default:"No comment provided." }}"
+                        </p>
+                    </div>
+                    {% empty %}
+                    <div style="text-align: center; padding: 2rem; color: var(--text-muted); font-style: italic;">
+                        The student hasn't provided any feedback yet.
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

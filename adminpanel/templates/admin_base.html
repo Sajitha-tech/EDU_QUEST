@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<div class="admin-wrapper">
-    <!-- Admin Sidebar/Header -->
+<div class="admin-wrapper {% block wrapper_class %}{% endblock %}">
+    <!-- Top Horizontal Navbar -->
     <header class="admin-navbar">
         <div class="nav-container">
             <div class="logo">
@@ -22,16 +22,16 @@
                 </div>
                 <div class="logo-text">
                     <span class="brand">EduQuest</span>
-                    <span class="badge">ADMIN PANEL</span>
+                    
                 </div>
             </div>
             
-            <nav class="admin-nav-links">
-                <a href="{% url 'dashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <nav class="admin-nav-links-horizontal">
+                <a href="{% url 'dashboard' %}" class="nav-item-h {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
                     <i class="fa-solid fa-gauge-high"></i>
                     <span>Overview</span>
                 </a>
-                <a href="{% url 'create_quiz' %}" class="nav-item {% if request.resolver_match.url_name == 'create_quiz' %}active{% endif %}">
+                <a href="{% url 'create_quiz' %}" class="nav-item-h {% if request.resolver_match.url_name == 'create_quiz' %}active{% endif %}">
                     <i class="fa-solid fa-plus-circle"></i>
                     <span>Create Quiz</span>
                 </a>
@@ -54,6 +54,11 @@
             </div>
         </div>
     </header>
+
+    <!-- Side Navigation (Performance Tabs Only) -->
+    <aside class="admin-sidebar">
+        {% block sidebar_nav %}{% endblock %}
+    </aside>
 
     <main class="admin-content">
         <div class="content-container content-fade">

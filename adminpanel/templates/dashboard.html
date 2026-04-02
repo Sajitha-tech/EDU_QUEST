@@ -1,53 +1,57 @@
 {% extends 'admin_base.html' %}
 {% load static %}
 
+{% block wrapper_class %}has-sidebar{% endblock %}
+
+{% block sidebar_nav %}
+<div class="sidebar-menu">
+    <div class="menu-label">Performance Data</div>
+    <div class="sidebar-tabs">
+        <button class="nav-item active" onclick="switchTab('quizzes', this)">
+            <i class="fa-solid fa-layer-group"></i> <span>My Quizzes</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('reports', this)">
+            <i class="fa-solid fa-list-ol"></i> <span>Attempt Log</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('performance', this)">
+            <i class="fa-solid fa-chart-line"></i> <span>Performance</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('top-scorers', this)">
+            <i class="fa-solid fa-trophy"></i> <span>Top Scorers</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('feedback', this)">
+            <i class="fa-solid fa-comments"></i> <span>Feedback</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('students', this)">
+            <i class="fa-solid fa-users-viewfinder"></i> <span>Students</span>
+        </button>
+    </div>
+</div>
+{% endblock %}
+
 {% block admin_content %}
 <div class="fade-in">
-    <!-- Premium Welcome Hero -->
-    <div class="welcome-card-premium">
-        <div style="position: relative; z-index: 2;">
-            <span class="portal-label-premium">Educator Interface 2026</span>
-            <h1 class="hero-title">Empower with EduQuest<br>Intelligence Modules</h1>
-            <p class="hero-description">
-                Design advanced assessments, monitor real-time performance, and cultivate student excellence with our professional management suite.
-            </p>
-            <div class="hero-actions" style="width: fit-content;">
-                <a href="{% url 'create_quiz' %}" class="btn btn-primary" style="width: fit-content; padding: 14px 28px;">
-                    <i class="fa-solid fa-plus-circle"></i> Create New Module
-                </a>
-            </div>
-        </div>
-        
-        <!-- Subtle Decoration -->
-        <i class="fa-solid fa-user-shield" style="position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-size: 18rem; color: #f1f5f9; z-index: 1;"></i>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="tabs-container">
-        <div class="tabs">
-            <button class="active" onclick="switchTab('quizzes', this)">
-                <i class="fa-solid fa-layer-group"></i> My Quizzes
-            </button>
-            <button onclick="switchTab('reports', this)">
-                <i class="fa-solid fa-list-ol"></i> Attempt Log
-            </button>
-            <button onclick="switchTab('performance', this)">
-                <i class="fa-solid fa-chart-line"></i> Performance
-            </button>
-            <button onclick="switchTab('top-scorers', this)">
-                <i class="fa-solid fa-trophy"></i> Top Scorers
-            </button>
-            <button onclick="switchTab('feedback', this)">
-                <i class="fa-solid fa-comments"></i> Feedback
-            </button>
-            <button onclick="switchTab('students', this)">
-                <i class="fa-solid fa-users-viewfinder"></i> Students
-            </button>
-        </div>
-    </div>
-
     <!-- Tab Sections -->
     <div id="quizzes-section" class="tab-content active">
+        <!-- Premium Welcome Hero -->
+        <div class="welcome-card-premium">
+            <div style="position: relative; z-index: 2;">
+                <span class="portal-label-premium">Educator Interface 2026</span>
+                <h1 class="hero-title">Empower with EduQuest<br>Intelligence Modules</h1>
+                <p class="hero-description">
+                    Design advanced assessments, monitor real-time performance, and cultivate student excellence with our professional management suite.
+                </p>
+                <div class="hero-actions" style="width: fit-content;">
+                    <a href="{% url 'create_quiz' %}" class="btn btn-primary" style="width: fit-content; padding: 14px 28px;">
+                        <i class="fa-solid fa-plus-circle"></i> Create New Module
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Subtle Decoration -->
+            <i class="fa-solid fa-user-shield" style="position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-size: 18rem; color: #f1f5f9; z-index: 1;"></i>
+        </div>
+
         <div class="quiz-grid">
             {% for quiz in quizzes %}
             <div class="quiz-card-premium">
@@ -56,7 +60,11 @@
                     <span style="font-weight: 700; color: var(--text-muted); font-size: 0.8rem;">#{{ quiz.id }}</span>
                 </div>
                 
-                <h3>{{ quiz.title }}</h3>
+                <h3>
+                    <a href="{% url 'quiz_detail' quiz.id %}" style="text-decoration: none; color: inherit; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                        {{ quiz.title }}
+                    </a>
+                </h3>
                 <div style="display: flex; gap: 8px; margin-bottom: 15px;">
                     <div class="quiz-category" style="margin-bottom: 0;">
                         <i class="fa-solid fa-tag"></i> {{ quiz.category }}
@@ -108,14 +116,18 @@
                     {% for attempt in attempts %}
                     <tr>
                         <td>
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <div style="width: 36px; height: 36px; border-radius: 8px; background: #eef2ff; display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: 800;">
-                                    {{ attempt.student.username|slice:":1"|upper }}
-                                </div>
-                                <span style="font-weight: 700;">{{ attempt.student.get_full_name|default:attempt.student.username }}</span>
-                            </div>
+                                <a href="{% url 'student_detail' attempt.student.id %}" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                                    <div style="width: 36px; height: 36px; border-radius: 8px; background: #eef2ff; display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: 800;">
+                                        {{ attempt.student.username|slice:":1"|upper }}
+                                    </div>
+                                    <span style="font-weight: 700;">{{ attempt.student.get_full_name|default:attempt.student.username }}</span>
+                                </a>
                         </td>
-                        <td style="font-weight: 700;">{{ attempt.quiz.title }}</td>
+                        <td style="font-weight: 700;">
+                            <a href="{% url 'quiz_detail' attempt.quiz.id %}" style="text-decoration: none; color: inherit; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                                {{ attempt.quiz.title }}
+                            </a>
+                        </td>
                         <td>
                             <div style="display: flex; align-items: center; gap: 8px;">
                                 <span style="font-size: 1.1rem; font-weight: 800; color: var(--text-dark);">{{ attempt.score }}</span>
@@ -147,7 +159,11 @@
                 <tbody>
                     {% for qp in quiz_performance %}
                     <tr>
-                        <td style="font-weight: 700;">{{ qp.title }}</td>
+                        <td style="font-weight: 700;">
+                            <a href="{% url 'quiz_detail' qp.id %}" style="text-decoration: none; color: inherit; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                                {{ qp.title }}
+                            </a>
+                        </td>
                         <td>
                             <div style="font-size: 1.1rem; font-weight: 800; color: var(--navy);">{{ qp.attempt_count }}</div>
                         </td>
@@ -187,9 +203,15 @@
                     <tr>
                         <td style="font-weight: 900; color: var(--primary); font-size: 1.2rem;">#{{ forloop.counter }}</td>
                         <td>
-                            <div style="font-weight: 700;">{{ scorer.student.get_full_name|default:scorer.student.username }}</div>
+                            <a href="{% url 'student_detail' scorer.student.id %}" style="text-decoration: none; color: inherit; font-weight: 700; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                                {{ scorer.student.get_full_name|default:scorer.student.username }}
+                            </a>
                         </td>
-                        <td style="font-weight: 600;">{{ scorer.quiz.title }}</td>
+                        <td style="font-weight: 600;">
+                            <a href="{% url 'quiz_detail' scorer.quiz.id %}" style="text-decoration: none; color: inherit; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                                {{ scorer.quiz.title }}
+                            </a>
+                        </td>
                         <td>
                             <div style="font-size: 1.1rem; font-weight: 800; color: #10b981;">{{ scorer.score }} / {{ scorer.total_marks }}</div>
                         </td>
@@ -218,8 +240,16 @@
                 <tbody>
                     {% for feedback in feedbacks %}
                     <tr>
-                        <td style="font-weight: 700;">{{ feedback.student.get_full_name|default:feedback.student.username }}</td>
-                        <td style="font-weight: 600;">{{ feedback.quiz.title }}</td>
+                        <td style="font-weight: 700;">
+                            <a href="{% url 'student_detail' feedback.student.id %}" style="text-decoration: none; color: inherit; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                                {{ feedback.student.get_full_name|default:feedback.student.username }}
+                            </a>
+                        </td>
+                        <td style="font-weight: 600;">
+                            <a href="{% url 'quiz_detail' feedback.quiz.id %}" style="text-decoration: none; color: inherit; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                                {{ feedback.quiz.title }}
+                            </a>
+                        </td>
                         <td>
                             <div style="font-size: 1.1rem; font-weight: 800; color: var(--accent-yellow);">{{ feedback.rating }} <i class="fa-solid fa-star"></i></div>
                         </td>
@@ -252,15 +282,15 @@
                     {% for student in students %}
                     <tr>
                         <td>
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <div style="width: 36px; height: 36px; border-radius: 8px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 1.1rem;">
-                                    <i class="fa-solid fa-user-graduate"></i>
-                                </div>
-                                <div>
-                                    <div style="font-weight: 700;">{{ student.get_full_name|default:student.username }}</div>
-                                    <div style="font-size: 0.75rem; color: var(--primary); font-weight: 700;">ID: {{ student.student_id|default:"N/A" }}</div>
-                                </div>
-                            </div>
+                                <a href="{% url 'student_detail' student.id %}" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                                    <div style="width: 36px; height: 36px; border-radius: 8px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 1.1rem;">
+                                        <i class="fa-solid fa-user-graduate"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 700;">{{ student.get_full_name|default:student.username }}</div>
+                                        <div style="font-size: 0.75rem; color: var(--primary); font-weight: 700;">ID: {{ student.student_id|default:"N/A" }}</div>
+                                    </div>
+                                </a>
                         </td>
                         <td>
                             <div style="font-weight: 700;">{{ student.course|default:"N/A" }}</div>
